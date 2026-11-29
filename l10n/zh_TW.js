@@ -119,7 +119,7 @@ OC.L10N.register(
 	"Change log" : "變更日誌",
 	"Change name, price, or picture. Extra fields stay under More options." : "更改名稱、價格或圖片。額外欄位在“更多選項”中。",
 	"Changes to catalog, periods, and settings appear here." : "目錄、週期和設定的變更顯示在此。",
-	"Check Partner" : "Check 合作夥伴",
+	"Check Partner" : "Check Partner",
 	"Choose a passphrase of at least 12 characters." : "請選擇至少 12 個字元的密碼短語。",
 	"Choose a site" : "選擇站點",
 	"Choose a site from the Site menu, then come back to log." : "請從“站點”選單選擇站點，再回來記錄。",

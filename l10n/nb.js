@@ -119,7 +119,7 @@ OC.L10N.register(
 	"Change log" : "Endringslogg",
 	"Change name, price, or picture. Extra fields stay under More options." : "Endre navn, pris eller bilde. Flere felt under Flere alternativer.",
 	"Changes to catalog, periods, and settings appear here." : "Endringer i katalog, perioder og innstillinger vises her.",
-	"Check Partner" : "Se partner",
+	"Check Partner" : "Check Partner",
 	"Choose a passphrase of at least 12 characters." : "Velg en passordfrase på minst 12 tegn.",
 	"Choose a site" : "Velg et sted",
 	"Choose a site from the Site menu, then come back to log." : "Velg et sted i Sted-menyen, og kom tilbake for å logge.",

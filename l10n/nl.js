@@ -119,7 +119,7 @@ OC.L10N.register(
 	"Change log" : "Wijzigingslog",
 	"Change name, price, or picture. Extra fields stay under More options." : "Wijzig naam, prijs of afbeelding. Extra velden onder Meer opties.",
 	"Changes to catalog, periods, and settings appear here." : "Wijzigingen in catalogus, periodes en instellingen verschijnen hier.",
-	"Check Partner" : "Controleer partner",
+	"Check Partner" : "Check Partner",
 	"Choose a passphrase of at least 12 characters." : "Kies een wachtwoordzin van minstens 12 tekens.",
 	"Choose a site" : "Kies een locatie",
 	"Choose a site from the Site menu, then come back to log." : "Kies een locatie in het menu Locatie en kom dan terug om te loggen.",

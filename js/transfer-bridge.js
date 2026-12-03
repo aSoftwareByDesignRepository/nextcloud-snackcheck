@@ -95,13 +95,15 @@
 			} catch (e) { /* never break the toast */ }
 		}
 		window.clearTimeout(el._snkHide);
-		el._snkHide = window.setTimeout(function () {
-			if (!el.querySelector('[data-snk-action="undo"]')) {
-				el.hidden = true;
-				el.textContent = '';
-				el.classList.remove('snk-toast--ok', 'snk-toast--error');
-			}
-		}, isErr ? 7000 : 4000);
+		if (!isErr) {
+			el._snkHide = window.setTimeout(function () {
+				if (!el.querySelector('[data-snk-action="undo"]')) {
+					el.hidden = true;
+					el.textContent = '';
+					el.classList.remove('snk-toast--ok', 'snk-toast--error');
+				}
+			}, 4000);
+		}
 	}
 	function announce(text, kind) {
 		try {

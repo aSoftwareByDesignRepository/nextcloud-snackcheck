@@ -212,13 +212,15 @@
 		}
 		announce(msg, !!assertive);
 		window.clearTimeout(el._snkHide);
-		el._snkHide = window.setTimeout(function () {
-			if (!el.querySelector('[data-snk-action="undo"]')) {
-				el.hidden = true;
-				el.textContent = '';
-				el.classList.remove('snk-toast--ok', 'snk-toast--error');
-			}
-		}, undoId ? 62000 : 6000);
+		if (!assertive) {
+			el._snkHide = window.setTimeout(function () {
+				if (!el.querySelector('[data-snk-action="undo"]')) {
+					el.hidden = true;
+					el.textContent = '';
+					el.classList.remove('snk-toast--ok', 'snk-toast--error');
+				}
+			}, undoId ? 62000 : 6000);
+		}
 	}
 	/**
 	 * WCAG 3.3.1: mark the invalid control (aria-invalid) in addition to the

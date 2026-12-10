@@ -777,6 +777,10 @@ class PageController extends Controller
 		}
 		Util::addStyle('snackcheck', 'app');
 		Util::addScript('snackcheck', 'app');
+		if ($pageId === 'catalog') {
+			Util::addStyle('snackcheck', 'common/file-drop');
+			Util::addScript('snackcheck', 'common/file-drop');
+		}
 		if (($params['section'] ?? '') === 'license') {
 			Util::addStyle('snackcheck', 'common/license-page');
 			Util::addScript('snackcheck', 'common/license-page');

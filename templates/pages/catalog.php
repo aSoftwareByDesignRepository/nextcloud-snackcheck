@@ -174,9 +174,13 @@ $tagLabels = [
 		<details class="snk-details">
 			<summary><?php p($l->t('More options')); ?></summary>
 			<p class="snk-muted"><?php p($l->t('Set price to 0 for complimentary (Free) items — logged for restock, excluded from payroll.')); ?></p>
-			<label class="snk-field">
+			<label class="snk-field" data-file-drop>
 				<span><?php p($l->t('Picture (optional)')); ?></span>
-				<input name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+				<span class="snk-file-pick">
+					<span class="snk-btn snk-btn--secondary"><?php p($l->t('Choose picture')); ?></span>
+					<span class="snk-file-pick__name" data-file-drop-name role="status" aria-live="polite"><?php p($l->t('No file chosen')); ?></span>
+				</span>
+				<input class="snk-sr-only" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
 			</label>
 			<p class="snk-muted"><?php p($l->t('JPEG, PNG or WebP — max 2 MB. Helps people spot snacks faster.')); ?></p>
 			<label class="snk-field">

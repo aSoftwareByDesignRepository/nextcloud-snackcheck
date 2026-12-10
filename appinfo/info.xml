@@ -262,6 +262,7 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 	</background-jobs>
 	<repair-steps>
 		<pre-migration>
+			<step>OCA\SnackCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\SnackCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 		<install>

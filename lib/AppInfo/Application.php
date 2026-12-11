@@ -110,6 +110,7 @@ class Application extends App implements IBootstrap
 				$c->get(IRootFolder::class),
 				$c->get(IConfig::class),
 				'snackcheck',
+				$c->get(\Psr\Log\LoggerInterface::class),
 			);
 		});
 		$context->registerService(\OCA\SnackCheck\ConfigTransfer\TransferReceiptStore::class, function ($c): \OCA\SnackCheck\ConfigTransfer\TransferReceiptStore {

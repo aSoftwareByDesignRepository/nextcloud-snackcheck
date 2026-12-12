@@ -16,6 +16,11 @@
 	<summary lang="pl">Księga zaufania dla biurowych przekąsek i napojów: zapis jednym dotknięciem, miesięczny eksport do płac, tablet w kuchni</summary>
 	<summary lang="sv">Förtroenderäkning för kontorets snacks och drycker: loggning med ett tryck, månatlig löneexport, köksplatta</summary>
 	<summary lang="nb">Tillitsregnskap for snacks og drikke på kontoret: ett-trykks-logg, månedlig lønneksport, kjøkkentablet</summary>
+	<summary lang="pt">Livro de confiança para lanches e bebidas do escritório: registo de um toque, exportação mensal para salários, tablet de cozinha</summary>
+	<summary lang="ru">Журнал доверия для офисных снеков и напитков: отметка в один тап, месячный экспорт для зарплаты, кухонный планшет</summary>
+	<summary lang="tr">Ofis atıştırmalıkları ve içecekler için güven defteri: tek dokunuş kaydı, aylık bordro dışa aktarımı, mutfak tableti</summary>
+	<summary lang="zh-hans">办公室零食饮料的诚信账本：一键记录、月度工资导出、厨房平板</summary>
+	<summary lang="zh-hant">辦公室零食飲料的誠信帳本：一鍵記錄、月度工資匯出、廚房平板</summary>
 	<description><![CDATA[
 # SnackCheck: the office kitchen ledger that pays for itself
 
@@ -235,6 +240,136 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 ## Krav
 
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
+	]]></description>
+	<description lang="pt"><![CDATA[
+# SnackCheck: o livro da cozinha do escritório que se paga a si mesmo
+
+Alguém tira uma cola, toca uma vez, feito. O SnackCheck regista lanches e bebidas na conta Nextcloud da pessoa, sem caixinha de dinheiro e sem folha de cálculo colada ao frigorífico, e entrega aos RH um CSV/XLSX de salários exato ao cêntimo no fecho do período.
+
+## Porque as equipas a instalam
+
+- **Registo de um toque**: no tablet da cozinha ou na app web
+- **Catálogo e visão da cozinha**: artigos, preços, escalares de stock, dicas de reposição
+- **Fecho mensal que reconcilia**: totais exatos ao cêntimo por pessoa para desconto salarial fora da app
+- **Um livro de confiança**: cada um vê o seu próprio registo; as correções ficam transparentes
+
+## Limites claros
+
+- Não é um POS, não é um TSE/Kassensystem.
+- Não é um lançamento DATEV de salários. Só exportação.
+- Escalares opcionais de existência/par apenas; sem movimentos de stock. Para fluxos reais de armazém, veja o InventoryCheck.
+
+**App web AGPL gratuita.** O companion Kitchen Tablet é licenciado à parte; a app web nunca é bloqueada.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# SnackCheck: журнал офисной кухни, который себя окупает
+
+Кто-то взял колу, тапнул раз, готово. SnackCheck списывает снеки и напитки на аккаунт человека в Nextcloud, без жестянки с наличными и без таблицы, приклеенной к холодильнику, и отдаёт HR CSV/XLSX для зарплаты с точностью до цента при закрытии периода.
+
+## Почему команды её ставят
+
+- **Отметка в один тап**: на кухонном планшете или в веб-приложении
+- **Каталог и обзор кухни**: позиции, цены, скаляры остатков, подсказки пополнения
+- **Месячное закрытие, которое сходится**: итоги с точностью до цента на человека для вычета из зарплаты вне приложения
+- **Журнал доверия**: каждый видит свой лог; исправления остаются прозрачными
+
+## Чёткие границы
+
+- Не POS, не TSE/Kassensystem.
+- Не зарплатная проводка DATEV. Только экспорт.
+- Только опциональные скаляры наличия/нормы; без движений запасов. Для настоящих складских потоков смотрите InventoryCheck.
+
+**Бесплатное веб-приложение AGPL.** Компаньон Kitchen Tablet лицензируется отдельно; веб-приложение никогда не заблокировано.
+
+## Требования
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL или PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# SnackCheck: kendi kendini ödeyen ofis mutfağı defteri
+
+Biri bir kola alır, bir kere dokunur, bitti. SnackCheck, atıştırmalık ve içecekleri kişinin Nextcloud hesabına kaydeder; para kutusu yok, buzdolabına bantlanmış tablo yok, ve dönem kapanışında İK'ya kuruşuna kadar doğru bir bordro CSV/XLSX'i verir.
+
+## Ekipler neden kuruyor
+
+- **Tek dokunuş kaydı**: mutfak tabletinde veya web uygulamasında
+- **Katalog ve mutfak görünümü**: kalemler, fiyatlar, stok skalerleri, yeniden stok ipuçları
+- **Mutabık kalan aylık kapanış**: uygulama dışında maaş kesintisi için kişi başına kuruşuna kadar doğru toplamlar
+- **Bir güven defteri**: herkes kendi kaydını görür; düzeltmeler şeffaf kalır
+
+## Net sınırlar
+
+- POS değil, TSE/Kassensystem değil.
+- DATEV bordro kaydı değil. Yalnızca dışa aktarım.
+- Yalnızca isteğe bağlı elde/par skalerleri; stok hareketi yok. Gerçek depo akışları için InventoryCheck'e bakın.
+
+**Ücretsiz AGPL web uygulaması.** Kitchen Tablet companion'ı ayrıca lisanslanır; web uygulaması asla kilitlenmez.
+
+## Gereksinimler
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL veya PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# SnackCheck: 自我买单的办公室厨房账本
+
+有人拿了一瓶可乐，点一下，完事。SnackCheck 把零食和饮料记到那人的 Nextcloud 账户上，不用现金罐，也不用在冰箱上贴表格，并在期末把一分不差的工资扣款 CSV/XLSX 交给人事。
+
+## 团队为什么安装它
+
+- **一键记录**：在厨房平板或网页应用里
+- **目录与厨房总览**：商品、价格、库存标量、补货提示
+- **对得上账的月度封存**：每人精确到分的合计，供应用外工资扣款
+- **一本诚信账**：每个人看到自己的记录；更正保持透明
+
+## 明确边界
+
+- 不是 POS，不是 TSE/Kassensystem。
+- 不是 DATEV 工资过账。只做导出。
+- 只有可选的现货/定额标量；没有库存变动。真正的仓储流转请看 InventoryCheck。
+
+**免费的 AGPL 网页应用。** Kitchen Tablet companion 单独授权；网页应用永不设限。
+
+## 环境要求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# SnackCheck: 自我買單的辦公室廚房帳本
+
+有人拿了一瓶可樂，點一下，完事。SnackCheck 把零食和飲料記到那人的 Nextcloud 帳戶上，不用現金罐，也不用在冰箱上貼表格，並在期末把一分不差的工資扣款 CSV/XLSX 交給人事。
+
+## 團隊為什麼安裝它
+
+- **一鍵記錄**：在廚房平板或網頁應用裡
+- **目錄與廚房總覽**：商品、價格、庫存標量、補貨提示
+- **對得上帳的月度封存**：每人精確到分的合計，供應用外工資扣款
+- **一本誠信帳**：每個人看到自己的記錄；更正保持透明
+
+## 明確邊界
+
+- 不是 POS，不是 TSE/Kassensystem。
+- 不是 DATEV 工資過帳。只做匯出。
+- 只有可選的現貨/定額標量；沒有庫存變動。真正的倉儲流轉請看 InventoryCheck。
+
+**免費的 AGPL 網頁應用。** Kitchen Tablet companion 單獨授權；網頁應用永不設限。
+
+## 環境需求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
 	]]></description>
 
 	<version>1.2.0</version>

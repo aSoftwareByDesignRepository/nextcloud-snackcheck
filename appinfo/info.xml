@@ -18,7 +18,7 @@
 	<summary lang="nb">Loggfør snacks og drikke med ett trykk ved kjøkkentabletten eller i deres Nextcloud og eksporter øreeksakte månedlige lønnssummer</summary>
 	<summary lang="pt">Registem lanches e bebidas com um toque no tablet da cozinha ou no vosso Nextcloud e exportem totais mensais de salários exatos ao cêntimo.</summary>
 	<summary lang="ru">Журнал доверия для офисных снеков и напитков: отметка в один тап, месячный экспорт для зарплаты, кухонный планшет</summary>
-	<summary lang="tr">Ofis atıştırmalıkları ve içecekler için güven defteri: tek dokunuş kaydı, aylık bordro dışa aktarımı, mutfak tableti</summary>
+	<summary lang="tr">Kaydedin atıştırmalıkları ve içecekleri tek dokunuşla mutfak tabletinde veya Nextcloud'unuzda; kuruşu kuruşuna doğru aylık bordro toplamlarını dışa aktarın.</summary>
 	<summary lang="zh-hans">办公室零食饮料的诚信账本：一键记录、月度工资导出、厨房平板</summary>
 	<summary lang="zh-hant">辦公室零食飲料的誠信帳本：一鍵記錄、月度工資匯出、廚房平板</summary>
 	<description><![CDATA[
@@ -333,31 +333,31 @@ Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL). Licenc
 - MySQL или PostgreSQL
 	]]></description>
 	<description lang="tr"><![CDATA[
-# SnackCheck: kendi kendini ödeyen ofis mutfağı defteri
+# Kaydedin ofis atıştırmalıklarınızı ve içeceklerinizi ve kapatın ayınızı bordro için
 
-Biri bir kola alır, bir kere dokunur, bitti. SnackCheck, atıştırmalık ve içecekleri kişinin Nextcloud hesabına kaydeder; para kutusu yok, buzdolabına bantlanmış tablo yok, ve dönem kapanışında İK'ya kuruşuna kadar doğru bir bordro CSV/XLSX'i verir.
+Her kişinin atıştırmalıkları ve içecekleri Nextcloud hesabına karşı tek dokunuşla kaydetmesini sağlayın; para kutusu veya buzdolabına bantlanmış tablo olmadan kullanın ve SnackCheck ile dönem kapanışında İK'ya kuruşu kuruşuna doğru bordro CSV/XLSX dosyasını verin.
 
 ## Ekipler neden kuruyor
 
-- **Tek dokunuş kaydı**: mutfak tabletinde veya web uygulamasında
-- **Katalog ve mutfak görünümü**: kalemler, fiyatlar, stok skalerleri, yeniden stok ipuçları
-- **Mutabık kalan aylık kapanış**: uygulama dışında maaş kesintisi için kişi başına kuruşuna kadar doğru toplamlar
-- **Bir güven defteri**: herkes kendi kaydını görür; düzeltmeler şeffaf kalır
+- **Tek dokunuşla kayıt yapın**: mutfak tabletinde veya web uygulamasında kullanın
+- **Kataloğu ve mutfak genel bakışını yönetin**: öğeleri, fiyatları, stok skalerlerini ve yeniden stok ipuçlarını koruyun
+- **Mutabık kalan aylık kapanışı kullanın**: uygulama dışında bordro kesintisi için kişi başına kuruşu kuruşuna doğru toplamlar alın
+- **Güven defteri tutun**: herkes kendi kaydını görür; düzeltmeler şeffaf kalır
 
 ## Net sınırlar
 
-- POS değil, TSE/Kassensystem değil.
-- DATEV bordro kaydı değil. Yalnızca dışa aktarım.
-- Yalnızca isteğe bağlı elde/par skalerleri; stok hareketi yok. Gerçek depo akışları için InventoryCheck'e bakın.
+- POS değildir, TSE/Kassensystem değildir.
+- DATEV bordro kaydı değildir. Yalnızca dışa aktarım.
+- Yalnızca isteğe bağlı eldeki/par skalerleri; stok hareketi yoktur. Gerçek depo akışları için InventoryCheck'e bakın.
 
-**Ücretsiz AGPL web uygulaması.** Kitchen Tablet companion'ı ayrıca lisanslanır; web uygulaması asla kilitlenmez.
+Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL). Kitchen Tablet uygulamasını ayrıca lisanslayın; web uygulaması asla engellenmez.
 
 ## Gereksinimler
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL veya PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="zh-hans"><![CDATA[
 # SnackCheck: 自我买单的办公室厨房账本
 

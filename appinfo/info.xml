@@ -20,7 +20,7 @@
 	<summary lang="ru">Отмечайте снеки и напитки одним касанием на кухонном планшете или в вашем Nextcloud и экспортируйте точные до цента месячные итоги для расчёта зарплаты.</summary>
 	<summary lang="tr">Kaydedin atıştırmalıkları ve içecekleri tek dokunuşla mutfak tabletinde veya Nextcloud'unuzda; kuruşu kuruşuna doğru aylık bordro toplamlarını dışa aktarın.</summary>
 	<summary lang="zh-hans">在厨房平板或您的 Nextcloud 中一键记录零食和饮料，并导出精确到分的每月工资合计</summary>
-	<summary lang="zh-hant">辦公室零食飲料的誠信帳本：一鍵記錄、月度工資匯出、廚房平板</summary>
+	<summary lang="zh-hant">在廚房平板或您的 Nextcloud 中以一次輕點記錄零食與飲品，並匯出精確到分的月度薪資總額</summary>
 	<description><![CDATA[
 # Log office snacks and drinks and close the month for payroll
 
@@ -386,24 +386,24 @@ Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL). Kitchen Ta
 - MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# SnackCheck: 自我買單的辦公室廚房帳本
+# 記錄辦公室零食與飲品，並為薪資完成月份結帳
 
-有人拿了一瓶可樂，點一下，完事。SnackCheck 把零食和飲料記到那人的 Nextcloud 帳戶上，不用現金罐，也不用在冰箱上貼表格，並在期末把一分不差的工資扣款 CSV/XLSX 交給人事。
+使用 SnackCheck，讓每個人以一次輕點，將零食與飲品記錄到自己的 Nextcloud 帳戶，不需要現金罐，也不需要貼在冰箱上的試算表，並在期間結帳時給予人事部門精確到分的薪資 CSV/XLSX。
 
 ## 團隊為什麼安裝它
 
-- **一鍵記錄**：在廚房平板或網頁應用裡
-- **目錄與廚房總覽**：商品、價格、庫存標量、補貨提示
-- **對得上帳的月度封存**：每人精確到分的合計，供應用外工資扣款
-- **一本誠信帳**：每個人看到自己的記錄；更正保持透明
+- **一次輕點記錄**：在廚房平板或網頁應用程式中
+- **管理目錄與廚房總覽**：維護品項、價格、庫存標量與補貨提示
+- **能對帳的月結**：每人精確到分的總額，供在應用程式外進行薪資扣款
+- **一本誠信帳簿**：每個人都看得到自己的記錄；更正保持透明
 
 ## 明確邊界
 
 - 不是 POS，不是 TSE/Kassensystem。
-- 不是 DATEV 工資過帳。只做匯出。
-- 只有可選的現貨/定額標量；沒有庫存變動。真正的倉儲流轉請看 InventoryCheck。
+- 不是 DATEV 薪資過帳。僅提供匯出。
+- 僅提供可選的現有量／定額標量；無庫存異動。真正的倉儲流程請參閱 InventoryCheck。
 
-**免費的 AGPL 網頁應用。** Kitchen Tablet companion 單獨授權；網頁應用永不設限。
+使用網頁應用程式免費 — 無授權費（AGPL）。SnackCheck Kitchen 移動與終端應用另行授權；網頁應用程式永不設限。
 
 ## 環境需求
 

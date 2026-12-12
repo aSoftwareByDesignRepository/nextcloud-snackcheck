@@ -8,6 +8,14 @@
 	<name>SnackCheck</name>
 	<summary>Trust ledger for office snacks &amp; drinks: one-tap log, monthly payroll export, kitchen tablet</summary>
 	<summary lang="de">Vertrauensbuch für Snacks &amp; Getränke: tippen, monatsweise abrechnen, Tablet am Kühlschrank</summary>
+	<summary lang="fr">Registre de confiance pour les snacks et boissons du bureau : saisie en un geste, export mensuel pour la paie, tablette en cuisine</summary>
+	<summary lang="es">Registro de confianza para snacks y bebidas de oficina: anotación de un toque, exportación mensual para nómina, tableta de cocina</summary>
+	<summary lang="da">Tillidsregnskab for kontorsnacks og -drikke: ét-tryk-log, månedlig lønexport, køkkentablet</summary>
+	<summary lang="nl">Vertrouwensregister voor kantoorsnacks en -dranken: log met één tik, maandelijkse loonexport, keukentablet</summary>
+	<summary lang="it">Registro fiduciario per snack e bevande in ufficio: registrazione con un tocco, export mensile per le paghe, tablet in cucina</summary>
+	<summary lang="pl">Księga zaufania dla biurowych przekąsek i napojów: zapis jednym dotknięciem, miesięczny eksport do płac, tablet w kuchni</summary>
+	<summary lang="sv">Förtroenderäkning för kontorets snacks och drycker: loggning med ett tryck, månatlig löneexport, köksplatta</summary>
+	<summary lang="nb">Tillitsregnskap for snacks og drikke på kontoret: ett-trykks-logg, månedlig lønneksport, kjøkkentablet</summary>
 	<description><![CDATA[
 # SnackCheck: the office kitchen ledger that pays for itself
 

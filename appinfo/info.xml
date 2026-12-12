@@ -19,7 +19,7 @@
 	<summary lang="pt">Registem lanches e bebidas com um toque no tablet da cozinha ou no vosso Nextcloud e exportem totais mensais de salários exatos ao cêntimo.</summary>
 	<summary lang="ru">Отмечайте снеки и напитки одним касанием на кухонном планшете или в вашем Nextcloud и экспортируйте точные до цента месячные итоги для расчёта зарплаты.</summary>
 	<summary lang="tr">Kaydedin atıştırmalıkları ve içecekleri tek dokunuşla mutfak tabletinde veya Nextcloud'unuzda; kuruşu kuruşuna doğru aylık bordro toplamlarını dışa aktarın.</summary>
-	<summary lang="zh-hans">办公室零食饮料的诚信账本：一键记录、月度工资导出、厨房平板</summary>
+	<summary lang="zh-hans">在厨房平板或您的 Nextcloud 中一键记录零食和饮料，并导出精确到分的每月工资合计</summary>
 	<summary lang="zh-hant">辦公室零食飲料的誠信帳本：一鍵記錄、月度工資匯出、廚房平板</summary>
 	<description><![CDATA[
 # Log office snacks and drinks and close the month for payroll
@@ -360,24 +360,24 @@ Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL). Kitchen Ta
 - MySQL veya PostgreSQL
 ]]></description>
 	<description lang="zh-hans"><![CDATA[
-# SnackCheck: 自我买单的办公室厨房账本
+# 记录办公室零食和饮料，并按月完成工资结算
 
-有人拿了一瓶可乐，点一下，完事。SnackCheck 把零食和饮料记到那人的 Nextcloud 账户上，不用现金罐，也不用在冰箱上贴表格，并在期末把一分不差的工资扣款 CSV/XLSX 交给人事。
+使用 SnackCheck，让每个人只需单击一次，即可通过厨房平板或网页应用将零食和饮料记录到自己的 Nextcloud 账户，无需现金罐，也无需贴在冰箱上的电子表格；并在期末向人力资源部门交付精确到分的工资 CSV/XLSX 文件。
 
 ## 团队为什么安装它
 
-- **一键记录**：在厨房平板或网页应用里
-- **目录与厨房总览**：商品、价格、库存标量、补货提示
-- **对得上账的月度封存**：每人精确到分的合计，供应用外工资扣款
-- **一本诚信账**：每个人看到自己的记录；更正保持透明
+- **一键记录零食和饮料**：在厨房平板或网页应用中单击一次即可记录
+- **管理目录和厨房概览**：维护商品、价格、库存标量和补货提示
+- **完成可核对的月度封存**：生成每人精确到分的合计，供在应用外进行工资扣款
+- **建立诚信账本**：每个人查看自己的记录，更正过程保持透明
 
 ## 明确边界
 
-- 不是 POS，不是 TSE/Kassensystem。
-- 不是 DATEV 工资过账。只做导出。
-- 只有可选的现货/定额标量；没有库存变动。真正的仓储流转请看 InventoryCheck。
+- 本应用不是 POS，也不是 TSE/Kassensystem。
+- 本应用不进行 DATEV 工资过账，仅提供导出功能。
+- 本应用仅提供可选的现存量/定额标量，不记录库存变动。如需真正的仓储流转，请使用 InventoryCheck。
 
-**免费的 AGPL 网页应用。** Kitchen Tablet companion 单独授权；网页应用永不设限。
+免费使用网页应用 — 无许可证费（AGPL）。Kitchen Tablet 厨房平板应用须单独授权；网页应用从不设置使用门槛。
 
 ## 环境要求
 

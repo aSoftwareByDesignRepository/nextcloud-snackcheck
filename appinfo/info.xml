@@ -16,7 +16,7 @@
 	<summary lang="pl">Proszę rejestrować przekąski i napoje jednym dotknięciem przy tablecie kuchennym lub w Państwa Nextcloud i eksportować dokładne co do centa miesięczne sumy płacowe.</summary>
 	<summary lang="sv">Förtroenderäkning för kontorets snacks och drycker: loggning med ett tryck, månatlig löneexport, köksplatta</summary>
 	<summary lang="nb">Tillitsregnskap for snacks og drikke på kontoret: ett-trykks-logg, månedlig lønneksport, kjøkkentablet</summary>
-	<summary lang="pt">Livro de confiança para lanches e bebidas do escritório: registo de um toque, exportação mensal para salários, tablet de cozinha</summary>
+	<summary lang="pt">Registem lanches e bebidas com um toque no tablet da cozinha ou no vosso Nextcloud e exportem totais mensais de salários exatos ao cêntimo.</summary>
 	<summary lang="ru">Журнал доверия для офисных снеков и напитков: отметка в один тап, месячный экспорт для зарплаты, кухонный планшет</summary>
 	<summary lang="tr">Ofis atıştırmalıkları ve içecekler için güven defteri: tek dokunuş kaydı, aylık bordro dışa aktarımı, mutfak tableti</summary>
 	<summary lang="zh-hans">办公室零食饮料的诚信账本：一键记录、月度工资导出、厨房平板</summary>
@@ -266,24 +266,24 @@ Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer h
 - Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
 	]]></description>
 	<description lang="pt"><![CDATA[
-# SnackCheck: o livro da cozinha do escritório que se paga a si mesmo
+# Registem lanches e bebidas de escritório e fechem o mês para a folha de salários
 
-Alguém tira uma cola, toca uma vez, feito. O SnackCheck regista lanches e bebidas na conta Nextcloud da pessoa, sem caixinha de dinheiro e sem folha de cálculo colada ao frigorífico, e entrega aos RH um CSV/XLSX de salários exato ao cêntimo no fecho do período.
+Permitam que cada pessoa registe lanches e bebidas na sua conta Nextcloud com um toque, sem caixinha de dinheiro nem folha de cálculo colada ao frigorífico, e entreguem aos RH um CSV/XLSX de salários exato ao cêntimo no fecho do período com o SnackCheck.
 
-## Porque as equipas a instalam
+## Porque é que as equipas o instalam
 
-- **Registo de um toque**: no tablet da cozinha ou na app web
-- **Catálogo e visão da cozinha**: artigos, preços, escalares de stock, dicas de reposição
-- **Fecho mensal que reconcilia**: totais exatos ao cêntimo por pessoa para desconto salarial fora da app
-- **Um livro de confiança**: cada um vê o seu próprio registo; as correções ficam transparentes
+- **Registem com um toque**: no tablet da cozinha ou na aplicação web
+- **Giram o catálogo e a visão geral da cozinha**: mantenham artigos, preços, escalares de stock e sugestões de reposição
+- **Fechem o mês com reconciliação**: totais exatos ao cêntimo por pessoa para desconto salarial fora da aplicação
+- **Utilizem um livro de confiança**: cada pessoa vê o seu próprio registo; as correções permanecem transparentes
 
 ## Limites claros
 
-- Não é um POS, não é um TSE/Kassensystem.
-- Não é um lançamento DATEV de salários. Só exportação.
-- Escalares opcionais de existência/par apenas; sem movimentos de stock. Para fluxos reais de armazém, veja o InventoryCheck.
+- Não é um POS, nem um TSE/Kassensystem.
+- Não é um lançamento salarial DATEV. Apenas exportação.
+- Apenas escalares opcionais de existência/par; sem movimentos de stock. Para fluxos reais de armazém, consultem o InventoryCheck.
 
-**App web AGPL gratuita.** O companion Kitchen Tablet é licenciado à parte; a app web nunca é bloqueada.
+Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL). Licenciem separadamente a aplicação complementar Kitchen Tablet; a aplicação web nunca é bloqueada.
 
 ## Requisitos
 

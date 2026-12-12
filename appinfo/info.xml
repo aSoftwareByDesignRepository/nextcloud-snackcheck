@@ -15,7 +15,7 @@
 	<summary lang="it">Registri snack e bevande con un tocco sul tablet in cucina o nella Sua Nextcloud ed esporti i totali mensili per le paghe, esatti al centesimo.</summary>
 	<summary lang="pl">Proszę rejestrować przekąski i napoje jednym dotknięciem przy tablecie kuchennym lub w Państwa Nextcloud i eksportować dokładne co do centa miesięczne sumy płacowe.</summary>
 	<summary lang="sv">Logga snacks och drycker med ett tryck vid köksplattan eller i er Nextcloud och exportera centexakta månatliga lönesummor.</summary>
-	<summary lang="nb">Tillitsregnskap for snacks og drikke på kontoret: ett-trykks-logg, månedlig lønneksport, kjøkkentablet</summary>
+	<summary lang="nb">Loggfør snacks og drikke med ett trykk ved kjøkkentabletten eller i deres Nextcloud og eksporter øreeksakte månedlige lønnssummer</summary>
 	<summary lang="pt">Registem lanches e bebidas com um toque no tablet da cozinha ou no vosso Nextcloud e exportem totais mensais de salários exatos ao cêntimo.</summary>
 	<summary lang="ru">Журнал доверия для офисных снеков и напитков: отметка в один тап, месячный экспорт для зарплаты, кухонный планшет</summary>
 	<summary lang="tr">Ofis atıştırmalıkları ve içecekler için güven defteri: tek dokunuş kaydı, aylık bordro dışa aktarımı, mutfak tableti</summary>
@@ -255,25 +255,30 @@ Använd webbappen gratis — ingen licensavgift (AGPL). Licensiera Kitchen Table
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="nb"><![CDATA[
-# SnackCheck: kjøkkenets loggbok
+# Loggfør kontorsnacks og -drikker og lukk måneden for lønn
 
-Ansatte logger snacks og drikke med ett enkelt trykk mot Nextcloud-kontoen sin. Ledelsen kjører katalogen, Kitchen Pulse, påfyllingsforslag, periodestengning og lønns-CSV/XLSX avstemt ned til øre for HR-avdrag utenfor appen.
+La hver person loggføre snacks og drikker mot sin egen Nextcloud-konto med ett trykk, uten kontantboks eller regneark festet til kjøleskapet, og overlever HR en øreeksakt lønns-CSV/XLSX ved periodeavslutning med SnackCheck.
 
-**Gratis AGPL-nettapp.** Følgesvennen for Kitchen Tablet lisensieres separat (enhetslisenser). Nettappen er aldri begrenset av enhetslisensen.
+## Derfor installerer team den
+
+- **Loggføring med ett trykk**: ved kjøkkentabletten eller i nettappen
+- **Styr katalogen og kjøkkenoversikten**: vedlikehold artikler, priser, lager-/parverdier og påfyllingstips
+- **Månedsavslutning som stemmer**: øreeksakte summer per person for lønnstrekk utenfor appen
+- **En tillitsbok**: alle ser sin egen logg; korreksjoner forblir transparente
 
 ## Klare grenser
 
-- Ikke et POS / TSE / gastro-kassasystem
-- Ikke DATEV Lohn live-innføring
-- Ikke InventoryCheck: bare valgfrie verdier for lagerbeholdning/par; aldri lagerbevegelser; loggene trekker aldri automatisk ned lageret
+- Ingen POS, ingen TSE/Kassensystem.
+- Ingen DATEV-lønnsbokføring. Kun eksport.
+- Kun valgfrie verdier for beholdning/par; ingen lagerbevegelser. Se InventoryCheck for virkelige lagerflyter.
 
-## Feedback er velkommen
-
-Vi forbedrer denne appen med bruk i praksis. Feilrapporter, friksjon og idéer hjelper. Åpne en GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-snackcheck/issues) eller skriv til info@software-by-design.de. Tilbakemeldingen deres former direkte det vi bygger videre.
+Bruk nettappen gratis — ingen lisensavgift (AGPL). Lisensier Kitchen Tablet-appen separat; nettappen sperres aldri.
 
 ## Krav
 
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL eller PostgreSQL
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
 	]]></description>
 	<description lang="pt"><![CDATA[
 # Registem lanches e bebidas de escritório e fechem o mês para a folha de salários

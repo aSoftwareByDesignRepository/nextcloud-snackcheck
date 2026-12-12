@@ -6,8 +6,8 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>snackcheck</id>
 	<name>SnackCheck</name>
-	<summary>Trust ledger for office snacks &amp; drinks: one-tap log, monthly payroll export, kitchen tablet</summary>
-	<summary lang="de">Vertrauensbuch für Snacks &amp; Getränke: tippen, monatsweise abrechnen, Tablet am Kühlschrank</summary>
+	<summary>Log snacks and drinks with one tap at the kitchen tablet or in your Nextcloud and export cent-exact monthly payroll totals</summary>
+	<summary lang="de">Führen Sie ein Vertrauensbuch für Snacks und Getränke: Buchen Sie per Tipp, rechnen Sie monatlich ab und nutzen Sie das Tablet am Kühlschrank</summary>
 	<summary lang="fr">Registre de confiance pour les snacks et boissons du bureau : saisie en un geste, export mensuel pour la paie, tablette en cuisine</summary>
 	<summary lang="es">Registro de confianza para snacks y bebidas de oficina: anotación de un toque, exportación mensual para nómina, tableta de cocina</summary>
 	<summary lang="da">Tillidsregnskab for kontorsnacks og -drikke: ét-tryk-log, månedlig lønexport, køkkentablet</summary>
@@ -22,14 +22,14 @@
 	<summary lang="zh-hans">办公室零食饮料的诚信账本：一键记录、月度工资导出、厨房平板</summary>
 	<summary lang="zh-hant">辦公室零食飲料的誠信帳本：一鍵記錄、月度工資匯出、廚房平板</summary>
 	<description><![CDATA[
-# SnackCheck: the office kitchen ledger that pays for itself
+# Log office snacks and drinks and close the month for payroll
 
-Someone takes a cola, taps once, done. SnackCheck logs snacks and drinks against the person's Nextcloud account, no cash tin and no spreadsheet taped to the fridge, and hands HR a cent-exact payroll CSV/XLSX at period close.
+Let each person log snacks and drinks against their Nextcloud account with one tap, without a cash tin or a spreadsheet taped to the fridge, and give HR a cent-exact payroll CSV/XLSX at period close with SnackCheck.
 
 ## Why teams install it
 
 - **One-tap logging**: at the kitchen tablet or in the web app
-- **Catalog and kitchen overview**: items, prices, stock scalars, restock hints
+- **Manage the catalog and kitchen overview**: maintain items, prices, stock scalars, and restock hints
 - **Monthly close that reconciles**: cent-exact totals per person for payroll deduction outside the app
 - **A trust ledger**: everyone sees their own log; corrections stay transparent
 
@@ -39,22 +39,21 @@ Someone takes a cola, taps once, done. SnackCheck logs snacks and drinks against
 - Not a DATEV payroll posting. Export only.
 - Optional on-hand/par scalars only; no stock movements. For real warehouse flows, see InventoryCheck.
 
-**Free AGPL web app.** The Kitchen Tablet companion is licensed separately; the web app is never gated.
+Use the web app free of charge — no licence fee (AGPL). License the Kitchen Tablet companion separately; the web app is never gated.
 
 ## Requirements
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
-- MySQL or PostgreSQL
-	]]></description>
+- MySQL or PostgreSQL]]></description>
 	<description lang="de"><![CDATA[
-# SnackCheck: die Büroküchen-Strichliste, die sich selbst rechnet
+# SnackCheck rechnet Ihre Büroküchen-Strichliste automatisch ab.
 
-Jemand nimmt eine Cola, ein Tap, fertig. SnackCheck bucht Snacks und Getränke auf das Nextcloud-Konto der Person, keine Kasse und kein Zettel am Kühlschrank, und übergibt HR zum Periodenabschluss eine cent-genaue Lohnabzug-CSV/XLSX.
+Eine Person nimmt eine Cola, tippt einmal und ist fertig. SnackCheck bucht Snacks und Getränke auf das jeweilige Nextcloud-Konto – ohne Kasse und ohne Zettel am Kühlschrank – und übergibt der Personalabteilung zum Periodenabschluss eine centgenaue CSV/XLSX für den Lohnabzug.
 
 ## Warum Teams es installieren
 
-- **Ein-Tap-Buchung**: am Küchentablet oder in der Web-App
+- **Buchen Sie mit einem Tipp**: am Küchentablet oder in der Web-App
 - **Katalog und Küchenübersicht**: Artikel, Preise, Bestands-Skalare, Nachbestell-Hinweise
 - **Monatsabschluss, der stimmt**: cent-genaue Summen je Person für den Lohnabzug außerhalb der App
 - **Ein Vertrauens-Ledger**: jede:r sieht das eigene Log; Korrekturen bleiben transparent
@@ -65,7 +64,7 @@ Jemand nimmt eine Cola, ein Tap, fertig. SnackCheck bucht Snacks und Getränke a
 - Kein DATEV-Lohnposting. Nur Export.
 - Nur optionale Bestands-/Soll-Skalare; keine Warenbewegungen. Für echte Lagerflüsse: InventoryCheck.
 
-**Kostenlose AGPL-Web-App.** Der Kitchen-Tablet-Companion ist separat lizenziert; die Web-App ist nie gesperrt.
+**Kostenlose Web-App (AGPL).** Die ergänzende Tablet-App für die Küche wird separat lizenziert; die Web-App bleibt immer zugänglich.
 
 ## Voraussetzungen
 

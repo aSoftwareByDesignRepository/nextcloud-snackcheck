@@ -8,7 +8,7 @@
 	<name>SnackCheck</name>
 	<summary>Log snacks and drinks with one tap at the kitchen tablet or in your Nextcloud and export cent-exact monthly payroll totals</summary>
 	<summary lang="de">Führen Sie ein Vertrauensbuch für Snacks und Getränke: Buchen Sie per Tipp, rechnen Sie monatlich ab und nutzen Sie das Tablet am Kühlschrank</summary>
-	<summary lang="fr">Registre de confiance pour les snacks et boissons du bureau : saisie en un geste, export mensuel pour la paie, tablette en cuisine</summary>
+	<summary lang="fr">Enregistrez snacks et boissons en un geste sur la tablette de cuisine ou dans votre Nextcloud et exportez des totaux mensuels de paie exacts au centime</summary>
 	<summary lang="es">Registro de confianza para snacks y bebidas de oficina: anotación de un toque, exportación mensual para nómina, tableta de cocina</summary>
 	<summary lang="da">Tillidsregnskab for kontorsnacks og -drikke: ét-tryk-log, månedlig lønexport, køkkentablet</summary>
 	<summary lang="nl">Vertrouwensregister voor kantoorsnacks en -dranken: log met één tik, maandelijkse loonexport, keukentablet</summary>
@@ -73,25 +73,30 @@ Eine Person nimmt eine Cola, tippt einmal und ist fertig. SnackCheck bucht Snack
 - MySQL oder PostgreSQL
 	]]></description>
 	<description lang="fr"><![CDATA[
-# SnackCheck: tenir le registre de la cuisine
+# Enregistrez les snacks et boissons de bureau et clôturez le mois pour la paie.
 
-Les employés saisissent en un clic les collations et boissons sur leur compte Nextcloud. Les responsables gèrent le catalogue, le Kitchen Pulse, les indications de réassort, la clôture de période et le fichier CSV/XLSX de paie réconcilié au cent près pour les déductions RH en dehors de l’application.
+Laissez chaque personne enregistrer snacks et boissons sur son compte Nextcloud en un geste, sans caisse ni tableur scotché au réfrigérateur, et remettez aux RH un fichier CSV/XLSX de paie exact au centime à la clôture de période avec SnackCheck.
 
-**Application web AGPL gratuite.** Le compagnon pour Kitchen Tablet est licencié séparément (licences d’appareil). Le web n’est jamais verrouillé par la licence de l’appareil.
+## Pourquoi les équipes l’installent
+
+- **Enregistrement en un geste** : sur la tablette de cuisine ou dans l’application web
+- **Gérez le catalogue et la vue de la cuisine** : maintenez articles, prix, échelles de stock et indications de réassort
+- **Une clôture mensuelle qui réconcilie** : totaux exacts au centime par personne pour la déduction sur salaire hors de l’application
+- **Un registre de confiance** : chacun voit son propre journal ; les corrections restent transparentes
 
 ## Limites claires
 
-- Pas un système de caisse POS / TSE / gastro
-- Pas une saisie en direct des salaires via DATEV Lohn
-- Pas InventoryCheck: uniquement des valeurs de stock (stock disponible / par) ; jamais des mouvements de stock ; les journaux ne décomptent jamais automatiquement le stock
+- Pas un point de vente, pas un TSE/Kassensystem.
+- Pas une écriture de paie DATEV. Export seulement.
+- Échelles optionnelles de stock présent / cible uniquement ; pas de mouvements de stock. Pour de vrais flux d’entrepôt, voyez InventoryCheck.
 
-## Retours bienvenus
+Utilisez l’application web gratuitement — sans frais de licence (AGPL). Licenciez séparément l’application compagnon Kitchen Tablet ; l’application web n’est jamais verrouillée.
 
-Nous améliorons cette app grâce à votre usage réel. Bugs, frottements et idées aident. Ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-snackcheck/issues) ou écrivez à info@software-by-design.de. Vos retours façonnent directement la suite.
+## Prérequis
 
-## Exigences
-
-- Nextcloud 32–35 · PHP 8.2–8.5 · MySQL ou PostgreSQL
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL
 	]]></description>
 	<description lang="es"><![CDATA[
 # SnackCheck: llevar el registro de la cocina

@@ -189,8 +189,8 @@
 }
 
 #content #app-content .snk-form-row .snk-transfer-dropzone:focus-visible {
-	outline: var(--snk-focus, 3px solid var(--color-primary-element));
-	outline-offset: var(--snk-focus-offset, 2px);
+	outline: 3px solid var(--color-primary-element, #0082c9);
+	outline-offset: 2px;
 }
 
 .snk-transfer-dropzone__icon {

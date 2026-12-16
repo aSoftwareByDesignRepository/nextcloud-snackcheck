@@ -13,6 +13,7 @@
 $isSystemAdmin = !empty($_['isSystemAdmin']);
 $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastReceipt'] : null;
 ?>
+<div class="snk-page-stack">
 <section class="snk-card snk-section" aria-labelledby="snk-xfer-export-h" id="snk-transfer-export-card">
 	<header class="snk-section__header">
 		<div>
@@ -120,6 +121,7 @@ $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastRec
 		<div id="snk-transfer-import-status" class="snk-form-row__hint" role="status" aria-live="polite"></div>
 	</form>
 </section>
+</div>
 
 <dialog id="snk-transfer-report" class="snk-dialog snk-transfer-report" aria-labelledby="snk-transfer-report-h">
 	<div class="snk-dialog__body">

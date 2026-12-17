@@ -8,17 +8,17 @@
 	<name>SnackCheck</name>
 	<summary>Log snacks and drinks with one tap at the kitchen tablet or in your Nextcloud and export cent-exact monthly payroll totals</summary>
 	<summary lang="de">Führen Sie ein Vertrauensbuch für Snacks und Getränke per Tipp, monatlicher Abrechnung und Küchentablet</summary>
-	<summary lang="fr">Enregistrez snacks et boissons en un geste sur la tablette de cuisine ou dans votre Nextcloud et exportez des totaux mensuels de paie exacts au centime.</summary>
-	<summary lang="es">Registre snacks y bebidas con un solo toque en la tableta de cocina o en su Nextcloud y exporte totales mensuales para nómina con exactitud al céntimo.</summary>
+	<summary lang="fr">Snacks et boissons en un geste sur tablette de cuisine ou dans Nextcloud, avec totaux de paie mensuels exacts.</summary>
+	<summary lang="es">Snacks y bebidas con un toque en la tableta de cocina o en Nextcloud, con totales mensuales de nómina exactos.</summary>
 	<summary lang="da">Før en tillidsbog for snacks og drikke ved ét tryk, månedlig afregning og køkkentablet</summary>
 	<summary lang="nl">Voer een vertrouwensboek voor snacks en dranken bij met één tik, maandelijkse afrekening en een keukentablet.</summary>
-	<summary lang="it">Registrazione di snack e bevande con un tocco su tablet in cucina o in Nextcloud, con totali mensili esatti al centesimo per le paghe.</summary>
-	<summary lang="pl">Rejestrowanie przekąsek i napojów jednym dotknięciem przy tablecie kuchennym albo w Nextcloud oraz eksport miesięcznych sum płacowych dokładnych co do centa.</summary>
-	<summary lang="sv">Logga snacks och drycker med ett tryck vid kökssurfplattan eller i din Nextcloud, och exportera centexakta månadssummor för lönen.</summary>
-	<summary lang="nb">Loggfør snacks og drikke med ett trykk ved kjøkkennettbrettet eller i din Nextcloud, og eksporter øreeksakte månedlige lønnssummer.</summary>
-	<summary lang="pt">Registe lanches e bebidas com um toque, no tablet da cozinha ou no seu Nextcloud, e exporte totais mensais salariais exatos ao cêntimo.</summary>
+	<summary lang="it">Snack e bevande con un tocco al tablet in cucina o in Nextcloud, con totali mensili esatti al centesimo.</summary>
+	<summary lang="pl">Rejestruj przekąski i napoje jednym dotknięciem przy tablecie kuchennym, z dokładnymi miesięcznymi sumami płac.</summary>
+	<summary lang="sv">Logga snacks och drycker med ett tryck vid kökssurfplattan, med centexakta månadssummor för lönen.</summary>
+	<summary lang="nb">Logg snacks og drikke med ett trykk ved kjøkkennettbrettet, med øreeksakte månedlige lønnssummer.</summary>
+	<summary lang="pt">Registe lanches e bebidas com um toque no tablet da cozinha, com totais salariais mensais exatos.</summary>
 	<summary lang="ru">Ведите книгу доверия для закусок и напитков одним касанием с месячным расчётом и кухонным планшетом</summary>
-	<summary lang="tr">Atıştırmalıkları ve içecekleri mutfak tabletinde ya da Nextcloud'unuzda tek dokunuşla kaydedin. Kuruşu kuruşuna aylık bordro toplamlarını dışa aktarın</summary>
+	<summary lang="tr">Atıştırmalık ve içecekleri mutfak tabletinde tek dokunuşla kaydedin; kuruşu kuruşuna aylık bordro toplamları.</summary>
 	<summary lang="zh-hans">在厨房平板或您的 Nextcloud 中一键记录零食和饮料，并导出精确到分的每月工资合计</summary>
 	<summary lang="zh-hant">在廚房平板或您的 Nextcloud 以一次輕點記錄零食與飲品，並匯出精確到分的每月薪資總額。</summary>
 	<description><![CDATA[

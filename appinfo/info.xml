@@ -412,7 +412,7 @@ SnackCheck 讓每個人都能以一次輕點，在自己的 Nextcloud 帳戶記�
 - MySQL 或 PostgreSQL
 ]]></description>
 
-	<version>1.2.0</version>
+	<version>1.2.1</version>
 	<licence>agpl</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de/">Software by Design GbR</author>
 	<namespace>SnackCheck</namespace>

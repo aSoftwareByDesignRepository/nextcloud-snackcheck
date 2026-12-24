@@ -115,7 +115,7 @@ $multiSiteFilter = !empty($_['siteNote']) && is_countable($sites) && count($site
 		?>
 	<?php else: ?>
 		<div class="snk-table-wrap">
-			<table class="snk-table">
+			<table class="snk-table snk-table--cards">
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('Label')); ?></th>
@@ -130,20 +130,20 @@ $multiSiteFilter = !empty($_['siteNote']) && is_countable($sites) && count($site
 				$displayLabel = PeriodDisplay::format((string)$p->getLabel());
 				?>
 				<tr<?php if ($isOpen) { ?> class="snk-period-row--open"<?php } ?>>
-					<td>
+					<td data-cell="<?php p($l->t('Label')); ?>">
 						<span class="snk-period-row__label"><?php p($displayLabel); ?></span>
 						<?php if ($displayLabel !== (string)$p->getLabel()): ?>
 							<span class="snk-sr-only"><?php p($l->t('Internal id: %s', [(string)$p->getLabel()])); ?></span>
 						<?php endif; ?>
 					</td>
-					<td>
+					<td data-cell="<?php p($l->t('State')); ?>">
 						<?php if ($isOpen): ?>
 							<span class="snk-badge snk-badge--ok"><?php p($l->t('Open')); ?></span>
 						<?php else: ?>
 							<span class="snk-badge snk-badge--muted"><?php p($l->t('Closed')); ?></span>
 						<?php endif; ?>
 					</td>
-					<td><?php p($p->getHandedToHrAt() ? $p->getHandedToHrAt()->format('Y-m-d H:i') : '—'); ?></td>
+					<td data-cell="<?php p($l->t('Handed to HR')); ?>"><?php p($p->getHandedToHrAt() ? $p->getHandedToHrAt()->format('Y-m-d H:i') : '—'); ?></td>
 					<td>
 						<div class="snk-actions snk-period-row__actions">
 							<button type="button" class="snk-btn snk-btn--primary" data-snk-action="payroll" data-period-id="<?php p($p->getId()); ?>"><?php p($l->t('Payroll')); ?></button>

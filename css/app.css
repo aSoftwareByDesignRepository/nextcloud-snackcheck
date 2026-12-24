@@ -3503,6 +3503,80 @@ dialog.snk-dialog[open] {
 		border: 0;
 		padding: var(--snk-space-1) 0;
 	}
+	.snk-app--catalog .snk-table--cards td,
+	.snk-app--hospitality .snk-table--cards td,
+	.snk-app--sites .snk-table--cards td,
+	.snk-app--audit .snk-table--cards td,
+	.snk-app--users .snk-table--cards td,
+	.snk-app--mymonth .snk-table--cards td,
+	.snk-app--periods .snk-table--cards td,
+	.snk-app--brreport .snk-table--cards td {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--snk-space-3);
+		overflow-wrap: anywhere;
+		white-space: normal;
+		border-bottom: 1px solid var(--snk-border);
+		text-align: end;
+	}
+	.snk-app--catalog .snk-table--cards td:last-child,
+	.snk-app--hospitality .snk-table--cards td:last-child,
+	.snk-app--sites .snk-table--cards td:last-child,
+	.snk-app--audit .snk-table--cards td:last-child,
+	.snk-app--users .snk-table--cards td:last-child,
+	.snk-app--mymonth .snk-table--cards td:last-child,
+	.snk-app--periods .snk-table--cards td:last-child,
+	.snk-app--brreport .snk-table--cards td:last-child {
+		border-bottom: 0;
+	}
+	.snk-app--catalog .snk-table--cards td[data-cell]::before,
+	.snk-app--hospitality .snk-table--cards td[data-cell]::before,
+	.snk-app--sites .snk-table--cards td[data-cell]::before,
+	.snk-app--audit .snk-table--cards td[data-cell]::before,
+	.snk-app--users .snk-table--cards td[data-cell]::before,
+	.snk-app--mymonth .snk-table--cards td[data-cell]::before,
+	.snk-app--periods .snk-table--cards td[data-cell]::before,
+	.snk-app--brreport .snk-table--cards td[data-cell]::before {
+		content: attr(data-cell);
+		flex: 0 0 auto;
+		font-size: var(--snk-fs-sm);
+		font-weight: 600;
+		color: var(--snk-muted);
+		text-align: start;
+	}
+	.snk-app--catalog .snk-table--cards td:not([data-cell]),
+	.snk-app--hospitality .snk-table--cards td:not([data-cell]),
+	.snk-app--sites .snk-table--cards td:not([data-cell]),
+	.snk-app--audit .snk-table--cards td:not([data-cell]),
+	.snk-app--users .snk-table--cards td:not([data-cell]),
+	.snk-app--mymonth .snk-table--cards td:not([data-cell]),
+	.snk-app--periods .snk-table--cards td:not([data-cell]),
+	.snk-app--brreport .snk-table--cards td:not([data-cell]) {
+		justify-content: flex-end;
+		flex-wrap: wrap;
+	}
+	.snk-app--catalog .snk-table--cards td[colspan],
+	.snk-app--hospitality .snk-table--cards td[colspan],
+	.snk-app--sites .snk-table--cards td[colspan],
+	.snk-app--audit .snk-table--cards td[colspan],
+	.snk-app--users .snk-table--cards td[colspan],
+	.snk-app--mymonth .snk-table--cards td[colspan],
+	.snk-app--periods .snk-table--cards td[colspan],
+	.snk-app--brreport .snk-table--cards td[colspan] {
+		display: block;
+		text-align: center;
+	}
+	.snk-app--catalog .snk-table--cards td[colspan]::before,
+	.snk-app--hospitality .snk-table--cards td[colspan]::before,
+	.snk-app--sites .snk-table--cards td[colspan]::before,
+	.snk-app--audit .snk-table--cards td[colspan]::before,
+	.snk-app--users .snk-table--cards td[colspan]::before,
+	.snk-app--mymonth .snk-table--cards td[colspan]::before,
+	.snk-app--periods .snk-table--cards td[colspan]::before,
+	.snk-app--brreport .snk-table--cards td[colspan]::before {
+		content: none;
+	}
 	.snk-app--catalog .snk-table td:first-child,
 	.snk-app--hospitality .snk-table td:first-child,
 	.snk-app--mymonth .snk-table td:first-child,

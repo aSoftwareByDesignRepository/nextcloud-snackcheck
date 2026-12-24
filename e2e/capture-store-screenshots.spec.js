@@ -74,7 +74,7 @@ test.describe('App Store screenshots', () => {
 		// 06 — Users (colleague proxy pick)
 		await gotoApp(page, `${BASE}/index.php/apps/snackcheck/users`);
 		await waitChrome(page);
-		const proxyChip = page.locator('.snk-mode-chip').filter({ has: page.locator('input[value="proxy"]') });
+		const proxyChip = page.locator('.snk-mode-bar .snk-mode-chip').filter({ has: page.locator('input[value="proxy"]') });
 		if (await proxyChip.count()) {
 			await proxyChip.click();
 			await expect(page.locator('#snk-mode-proxy')).toBeVisible();

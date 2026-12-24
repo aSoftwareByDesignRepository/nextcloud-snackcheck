@@ -26,7 +26,7 @@ $tagLabels = [
 	<?php else: ?>
 		<article class="snk-card snk-card--table-solo">
 		<div class="snk-table-wrap">
-		<table class="snk-table">
+		<table class="snk-table snk-table--cards">
 			<thead>
 				<tr>
 					<th scope="col" class="snk-table__thumb"><?php p($l->t('Picture')); ?></th>
@@ -65,7 +65,7 @@ $tagLabels = [
 				$iconKey = \OCA\SnackCheck\Service\IconCatalog::forCategory($item->getCategory());
 			?>
 				<tr<?php if ((int)$item->getActive() !== 1) { ?> class="snk-muted"<?php } ?>>
-					<td class="snk-table__thumb">
+					<td class="snk-table__thumb" data-cell="<?php p($l->t('Picture')); ?>">
 						<?php if ($hasImage): ?>
 							<img class="snk-catalog-thumb" src="<?php p($thumbUrl); ?>" alt="" width="40" height="40" loading="lazy" />
 						<?php else: ?>
@@ -74,21 +74,21 @@ $tagLabels = [
 							</span>
 						<?php endif; ?>
 					</td>
-					<td>
+					<td data-cell="<?php p($l->t('Name')); ?>">
 						<?php p($item->getName()); ?>
 						<?php if ((int)$item->getActive() !== 1): ?>
 							<span class="snk-badge"><?php p($l->t('Inactive')); ?></span>
 						<?php endif; ?>
 					</td>
-					<td><?php
+					<td data-cell="<?php p($l->t('Price')); ?>"><?php
 						if (((int)$item->getPriceCents()) === 0) {
 							p($l->t('Free'));
 						} else {
 							p(number_format($item->getPriceCents() / 100, 2, ',', '.') . ' €');
 						}
 					?></td>
-					<td class="snk-muted"><?php p($item->getCategory() ?: '—'); ?></td>
-					<td title="<?php p($l->t('In fridge / Target stock')); ?>"><?php p($stockLabel); ?></td>
+					<td class="snk-muted" data-cell="<?php p($l->t('Category')); ?>"><?php p($item->getCategory() ?: '—'); ?></td>
+					<td title="<?php p($l->t('In fridge / Target stock')); ?>" data-cell="<?php p($l->t('Stock')); ?>"><?php p($stockLabel); ?></td>
 					<td class="snk-table__actions">
 						<?php
 						$itemName = (string)$item->getName();

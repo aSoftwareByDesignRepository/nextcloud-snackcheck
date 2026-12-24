@@ -152,7 +152,7 @@ test.describe('SnackCheck UX journeys', () => {
 		}
 
 		// Family chrome: pills (not callout panel) + nested empties without dashed frame.
-		const filterBar = page.locator('.snk-filter-bar');
+		const filterBar = page.locator('.snk-filter-bar[aria-labelledby="snk-pulse-cat-label"]');
 		await expect(filterBar).toBeVisible();
 		const barBox = await filterBar.evaluate((el) => {
 			const s = getComputedStyle(el);

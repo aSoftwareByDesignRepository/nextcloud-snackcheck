@@ -135,8 +135,12 @@ final class CoreFlowUxContractTest extends TestCase
 			$html = (string)file_get_contents($this->root() . '/templates/pages/' . $page);
 			if (str_contains($html, 'snk-table')) {
 				self::assertStringContainsString('snk-table-wrap', $html, "$page tables must be wrapped");
+				self::assertStringContainsString('snk-table--cards', $html, "$page tables must collapse to cards on phones");
+				self::assertStringContainsString('data-cell=', $html, "$page card cells must carry labels");
 			}
 		}
+		self::assertStringContainsString('snk-table--cards td[data-cell]::before', $css);
+		self::assertStringContainsString('content: attr(data-cell)', $css);
 	}
 
 	public function testTerminalTokenSurfacesInlinePanel(): void

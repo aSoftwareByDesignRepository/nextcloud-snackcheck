@@ -11,7 +11,7 @@
 	<?php else: ?>
 		<article class="snk-card snk-card--table-solo">
 		<div class="snk-table-wrap">
-			<table class="snk-table">
+			<table class="snk-table snk-table--cards">
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('When')); ?></th>
@@ -23,10 +23,10 @@
 			<tbody>
 			<?php foreach ($_['events'] as $e): ?>
 				<tr>
-					<td><?php p($e['createdAt'] ?? ''); ?></td>
-					<td><?php p($e['actor'] ?? ''); ?></td>
-					<td><?php p($e['action'] ?? ''); ?></td>
-					<td><?php p(($e['entityType'] ?? '') . ' ' . ($e['entityId'] ?? '')); ?></td>
+					<td data-cell="<?php p($l->t('When')); ?>"><?php p($e['createdAt'] ?? ''); ?></td>
+					<td data-cell="<?php p($l->t('Actor')); ?>"><?php p($e['actor'] ?? ''); ?></td>
+					<td data-cell="<?php p($l->t('Action')); ?>"><?php p($e['action'] ?? ''); ?></td>
+					<td data-cell="<?php p($l->t('Entity')); ?>"><?php p(($e['entityType'] ?? '') . ' ' . ($e['entityId'] ?? '')); ?></td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>

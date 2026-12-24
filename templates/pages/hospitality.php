@@ -58,7 +58,7 @@ $period = $_['period'] ?? null;
 		?>
 	<?php else: ?>
 		<div class="snk-table-wrap">
-			<table class="snk-table">
+			<table class="snk-table snk-table--cards">
 			<thead>
 				<tr>
 					<th scope="col"><?php p($l->t('When')); ?></th>
@@ -75,14 +75,14 @@ $period = $_['period'] ?? null;
 			<tbody>
 			<?php foreach ($_['rows'] as $r): ?>
 				<tr>
-					<td><?php p($r['logged_at'] ?? ''); ?></td>
+					<td data-cell="<?php p($l->t('When')); ?>"><?php p($r['logged_at'] ?? ''); ?></td>
 					<?php if (!empty($_['multiSite'])): ?>
-						<td><?php p($r['site_name'] ?? $r['site_code'] ?? ''); ?></td>
+						<td data-cell="<?php p($l->t('Site')); ?>"><?php p($r['site_name'] ?? $r['site_code'] ?? ''); ?></td>
 					<?php endif; ?>
-					<td><?php p($r['actor_display'] ?? $r['actor_uid'] ?? ''); ?></td>
-					<td><?php p($r['item_name'] ?? ''); ?></td>
-					<td><?php p($r['qty'] ?? ''); ?></td>
-					<td><?php
+					<td data-cell="<?php p($l->t('Actor')); ?>"><?php p($r['actor_display'] ?? $r['actor_uid'] ?? ''); ?></td>
+					<td data-cell="<?php p($l->t('Item')); ?>"><?php p($r['item_name'] ?? ''); ?></td>
+					<td data-cell="<?php p($l->t('Qty')); ?>"><?php p($r['qty'] ?? ''); ?></td>
+					<td data-cell="<?php p($l->t('Total')); ?>"><?php
 						$cents = (int)($r['line_total_cents'] ?? 0);
 						if ($cents === 0) {
 							p($l->t('Free'));
@@ -90,7 +90,7 @@ $period = $_['period'] ?? null;
 							p(number_format($cents / 100, 2, ',', '.') . ' €');
 						}
 					?></td>
-					<td><?php p($r['reason'] ?? ''); ?></td>
+					<td data-cell="<?php p($l->t('Reason')); ?>"><?php p($r['reason'] ?? ''); ?></td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>

@@ -80,7 +80,7 @@ $heroLabel = $isCreditBalance ? $l->t('Credit balance') : $l->t('To deduct');
 			<h2 id="snk-mymonth-items-title" class="snk-subsection__title"><?php p($l->t('Your consumption this period')); ?></h2>
 			<article class="snk-card snk-card--table-solo">
 				<div class="snk-table-wrap">
-					<table class="snk-table">
+					<table class="snk-table snk-table--cards">
 					<caption class="snk-sr-only"><?php p($l->t('Your consumption this period')); ?></caption>
 					<thead>
 						<tr>
@@ -97,7 +97,7 @@ $heroLabel = $isCreditBalance ? $l->t('Credit balance') : $l->t('To deduct');
 						<?php foreach ($_['lines'] as $line): ?>
 							<?php $isCredit = ($line['billing_bucket'] ?? 'personal') === 'personal_credit'; ?>
 							<tr>
-								<td>
+								<td data-cell="<?php p($l->t('Item')); ?>">
 									<?php if ($isCredit): ?>
 										<span class="snk-badge snk-badge--credit"><?php p($l->t('Expense')); ?></span>
 										<?php if (($line['expenseReason'] ?? '') !== ''): ?>
@@ -108,11 +108,11 @@ $heroLabel = $isCreditBalance ? $l->t('Credit balance') : $l->t('To deduct');
 									<?php endif; ?>
 								</td>
 								<?php if (!empty($_['multiSite'])): ?>
-								<td class="snk-muted"><?php p($line['siteName'] ?? ''); ?></td>
+								<td class="snk-muted" data-cell="<?php p($l->t('Site')); ?>"><?php p($line['siteName'] ?? ''); ?></td>
 								<?php endif; ?>
-								<td class="snk-table__num"><?php p($line['qty']); ?></td>
-								<td class="snk-table__num"><?php if (!empty($line['free'])): ?><?php p($l->t('Free')); ?><?php else: ?><?php p($fmtEuro((int)$line['line_total_cents'])); ?><?php endif; ?></td>
-								<td class="snk-muted snk-tabular"><?php p($line['createdAt'] ?? ''); ?></td>
+								<td class="snk-table__num" data-cell="<?php p($l->t('Qty')); ?>"><?php p($line['qty']); ?></td>
+								<td class="snk-table__num" data-cell="<?php p($l->t('Total')); ?>"><?php if (!empty($line['free'])): ?><?php p($l->t('Free')); ?><?php else: ?><?php p($fmtEuro((int)$line['line_total_cents'])); ?><?php endif; ?></td>
+								<td class="snk-muted snk-tabular" data-cell="<?php p($l->t('When')); ?>"><?php p($line['createdAt'] ?? ''); ?></td>
 							</tr>
 						<?php endforeach; ?>
 					</tbody>

@@ -123,7 +123,7 @@
 				<div class="snk-card__body">
 				<?php if (!empty($u['lines'])): ?>
 					<div class="snk-table-wrap">
-						<table class="snk-table">
+						<table class="snk-table snk-table--cards">
 						<thead>
 							<tr>
 								<th scope="col"><?php p($l->t('Item')); ?></th>
@@ -136,7 +136,7 @@
 						<?php foreach ($u['lines'] as $line): ?>
 							<?php $isCredit = ($line['billing_bucket'] ?? 'personal') === 'personal_credit'; ?>
 							<tr>
-								<td>
+								<td data-cell="<?php p($l->t('Item')); ?>">
 									<?php if ($isCredit): ?>
 										<span class="snk-badge snk-badge--credit"><?php p($l->t('Expense')); ?></span>
 										<?php if (($line['source'] ?? '') === 'expense_claim'): ?>
@@ -149,8 +149,8 @@
 										<?php p($line['name']); ?><?php if (!empty($line['free'])): ?> <span class="snk-badge"><?php p($l->t('Free')); ?></span><?php endif; ?>
 									<?php endif; ?>
 								</td>
-								<td><?php p($line['qty']); ?></td>
-								<td><?php p(number_format($line['line_total_cents']/100, 2, ',', '.')); ?> €</td>
+								<td data-cell="<?php p($l->t('Qty')); ?>"><?php p($line['qty']); ?></td>
+								<td data-cell="<?php p($l->t('Total')); ?>"><?php p(number_format($line['line_total_cents']/100, 2, ',', '.')); ?> €</td>
 								<td>
 									<?php if ($isCredit && ($line['source'] ?? '') === 'expense_claim' && !empty($_['expenseClaimsManaged'])): ?>
 										<span class="snk-muted"><?php p($l->t('Managed by ExpenseCheck')); ?></span>

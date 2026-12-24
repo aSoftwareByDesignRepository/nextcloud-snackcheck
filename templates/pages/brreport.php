@@ -28,14 +28,14 @@
 		?>
 	<?php else: ?>
 		<div class="snk-table-wrap">
-			<table class="snk-table">
+			<table class="snk-table snk-table--cards">
 			<thead><tr><th scope="col"><?php p($l->t('Category')); ?></th><th scope="col"><?php p($l->t('Qty')); ?></th><th scope="col"><?php p($l->t('EUR')); ?></th></tr></thead>
 			<tbody>
 			<?php foreach ($report['byCategory'] as $row): ?>
 				<tr>
-					<td><?php p($row['category']); ?></td>
-					<td><?php p($row['qty']); ?></td>
-					<td><?php p(number_format($row['eurCents']/100, 2, ',', '.')); ?> €</td>
+					<td data-cell="<?php p($l->t('Category')); ?>"><?php p($row['category']); ?></td>
+					<td data-cell="<?php p($l->t('Qty')); ?>"><?php p($row['qty']); ?></td>
+					<td data-cell="<?php p($l->t('EUR')); ?>"><?php p(number_format($row['eurCents']/100, 2, ',', '.')); ?> €</td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
@@ -53,15 +53,15 @@
 		?>
 	<?php else: ?>
 		<div class="snk-table-wrap">
-			<table class="snk-table">
+			<table class="snk-table snk-table--cards">
 			<thead><tr><th scope="col"><?php p($l->t('Item')); ?></th><th scope="col"><?php p($l->t('Category')); ?></th><th scope="col"><?php p($l->t('Qty')); ?></th><th scope="col"><?php p($l->t('EUR')); ?></th></tr></thead>
 			<tbody>
 			<?php foreach ($report['byItem'] as $row): ?>
 				<tr>
-					<td><?php p($row['itemName']); ?></td>
-					<td><?php p($row['category']); ?></td>
-					<td><?php p($row['qty']); ?></td>
-					<td><?php p(number_format($row['eurCents']/100, 2, ',', '.')); ?> €</td>
+					<td data-cell="<?php p($l->t('Item')); ?>"><?php p($row['itemName']); ?></td>
+					<td data-cell="<?php p($l->t('Category')); ?>"><?php p($row['category']); ?></td>
+					<td data-cell="<?php p($l->t('Qty')); ?>"><?php p($row['qty']); ?></td>
+					<td data-cell="<?php p($l->t('EUR')); ?>"><?php p(number_format($row['eurCents']/100, 2, ',', '.')); ?> €</td>
 				</tr>
 			<?php endforeach; ?>
 			</tbody>

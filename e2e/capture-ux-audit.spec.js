@@ -98,13 +98,13 @@ test.describe('UX audit screenshots', () => {
 		// Log modes
 		await gotoApp(page, `${BASE}/index.php/apps/snackcheck/log`);
 		await waitChrome(page);
-		const colleague = page.locator('.snk-mode-chip, .snk-mode-bar label').filter({ hasText: /colleague|kolleg/i }).first();
+		const colleague = page.locator('.snk-mode-bar .snk-mode-chip').filter({ has: page.locator('input[value="proxy"]') }).first();
 		if (await colleague.count()) {
 			await colleague.click();
 			await expect(page.locator('#snk-mode-proxy, [data-snk-mode="proxy"], .snk-proxy-panel').first()).toBeVisible({ timeout: 5000 }).catch(() => {});
 			await shot(page, prefix + '19-log-colleague.png');
 		}
-		const company = page.locator('.snk-mode-chip, .snk-mode-bar label').filter({ hasText: /company|firma|betrieb|hospital/i }).first();
+		const company = page.locator('.snk-mode-bar .snk-mode-chip').filter({ has: page.locator('input[value="hospitality"]') }).first();
 		if (await company.count()) {
 			await company.click();
 			await expect(page.locator('#snk-mode-hosp, [data-snk-mode="hospitality"], .snk-hosp-panel').first()).toBeVisible({ timeout: 5000 }).catch(() => {});
@@ -114,7 +114,7 @@ test.describe('UX audit screenshots', () => {
 		// Users proxy
 		await gotoApp(page, `${BASE}/index.php/apps/snackcheck/users`);
 		await waitChrome(page);
-		const proxyChip = page.locator('.snk-mode-chip').filter({ has: page.locator('input[value="proxy"]') });
+		const proxyChip = page.locator('.snk-mode-bar .snk-mode-chip').filter({ has: page.locator('input[value="proxy"]') });
 		if (await proxyChip.count()) {
 			await proxyChip.click();
 			await expect(page.locator('#snk-mode-proxy')).toBeVisible({ timeout: 5000 }).catch(() => {});

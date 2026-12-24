@@ -884,5 +884,5 @@
 		"Your license expires within 30 days. Contact your vendor to renew.": "A sua licença expira em 30 dias. Entre em contacto com seu fornecedor para renovar.",
 		"{used} of {total} tablet seats": "{used} de {total} lugares de tablet"
 	},
-	"pluralForm": "nplurals=2; plural=(n > 1);"
+	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

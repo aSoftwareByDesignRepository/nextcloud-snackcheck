@@ -47,7 +47,7 @@ class PeriodService
 				return $open;
 			}
 			if ($this->mapper->countAll() > 0) {
-				throw new DomainException('period_closed', 'No open period — open the next period from Periods', 409);
+				throw new DomainException('period_closed', 'No open period. Open the next period from Periods.', 409);
 			}
 			$period = $this->insertLabeledOpenPeriod($this->timeFactory->getDateTime());
 			$this->db->commit();
@@ -184,10 +184,10 @@ class PeriodService
 	{
 		$reason = trim($reason);
 		if (mb_strlen($reason) < 3) {
-			throw new DomainException('validation_failed', 'Reopen reason required', 422);
+			throw new DomainException('validation_failed', 'Reopen reason required (min 3 characters)', 422);
 		}
 		if (mb_strlen($reason) > 500) {
-			throw new DomainException('validation_failed', 'Reopen reason too long', 422);
+			throw new DomainException('validation_failed', 'The reason must be 500 characters or fewer.', 422);
 		}
 		$this->db->beginTransaction();
 		try {

@@ -34,7 +34,7 @@ final class RateLimitServiceTest extends TestCase
 			$rl->assertUserLog('u1');
 		}
 		$this->expectException(DomainException::class);
-		$this->expectExceptionMessage('Rate limited');
+		$this->expectExceptionMessage('Too many attempts. Wait a moment and try again.');
 		$rl->assertUserLog('u1');
 	}
 

@@ -69,7 +69,7 @@ class SettingsService
 			}
 			throw new \OCA\SnackCheck\Exception\DomainException(
 				'unlock_busy',
-				'Unlock pepper initialization busy',
+				'Please try again in a moment.',
 				429,
 			);
 		}

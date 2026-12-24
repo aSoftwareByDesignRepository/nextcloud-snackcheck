@@ -60,7 +60,7 @@ class HospAllowMapper extends QBMapper
 			// snk_hosp_user_uq race on concurrent replaceAll: surface a friendly
 			// 409 instead of the raw DB exception (unique_index_write_no_conflict_path).
 			if ($e->getReason() === DbException::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
-				throw new DomainException('conflict', 'Hospitality access list changed concurrently — reload and retry', 409);
+				throw new DomainException('conflict', 'The list of people who may book on company changed in another session. Reload the page and try again.', 409);
 			}
 			throw $e;
 		} catch (\Throwable $e) {

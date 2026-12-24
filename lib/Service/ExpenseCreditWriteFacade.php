@@ -41,7 +41,7 @@ class ExpenseCreditWriteFacade implements SnkExpenseCreditWriteFacade
 		}
 		$actorUid = trim((string)($input['actorUid'] ?? ''));
 		if ($actorUid === '' || $this->userManager->get($actorUid) === null) {
-			throw new SnkCreditException('validation_failed', 'Unknown actor', 422);
+			throw new SnkCreditException('validation_failed', 'Unknown user', 422);
 		}
 		$userUid = trim((string)($input['userUid'] ?? ''));
 		if ($userUid === '' || $this->userManager->get($userUid) === null) {

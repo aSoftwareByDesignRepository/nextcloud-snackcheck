@@ -219,7 +219,7 @@ class ExpenseClaimsBridge
 	private static function assertReplayMatches(object $claim, int $amountCents, string $title): void
 	{
 		if ((int)$claim->getTotalMinor() !== $amountCents || (string)$claim->getTitle() !== $title) {
-			throw new DomainException('idempotency_conflict', 'Idempotency conflict', 409);
+			throw new DomainException('idempotency_conflict', 'This was already submitted with different details. Nothing was duplicated.', 409);
 		}
 	}
 
@@ -248,10 +248,10 @@ class ExpenseClaimsBridge
 			return new DomainException('validation_failed', $msg, 422);
 		}
 		if ($e instanceof $domain) {
-			$msg = $e->getMessage() !== '' ? $e->getMessage() : 'ExpenseCheck unavailable';
+			$msg = $e->getMessage() !== '' ? $e->getMessage() : 'Expense claims are unavailable right now. Try again later.';
 			return new DomainException('expense_route_unavailable', $msg, 409);
 		}
-		return new DomainException('expense_route_unavailable', 'ExpenseCheck unavailable', 409);
+		return new DomainException('expense_route_unavailable', 'Expense claims are unavailable right now. Try again later.', 409);
 	}
 
 	/**

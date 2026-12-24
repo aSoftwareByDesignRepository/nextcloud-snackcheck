@@ -53,7 +53,7 @@ final class SubsidyAmountParseTest extends TestCase
 	public function testSaveSettingsRejectsNegativeCentsBeforeWrite(): void
 	{
 		$src = (string)file_get_contents(dirname(__DIR__, 3) . '/lib/Controller/ApiController.php');
-		self::assertStringContainsString('Invalid subsidy amount', $src);
+		self::assertStringContainsString('Enter a valid amount.', $src);
 		self::assertMatchesRegularExpression(
 			'/subsidyAllowanceCents[\s\S]{0,400}\$cents < 0/',
 			$src

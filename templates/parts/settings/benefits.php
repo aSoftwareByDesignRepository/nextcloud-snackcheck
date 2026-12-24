@@ -21,13 +21,13 @@ $subsidyEuro = number_format($subsidyCents / 100, 2, '.', '');
 	</fieldset>
 
 	<fieldset class="snk-settings-block">
-		<legend class="snk-settings-block__legend"><?php p($l->t('Hospitality')); ?></legend>
+		<legend class="snk-settings-block__legend"><?php p($l->t('Company treats')); ?></legend>
 		<input type="hidden" name="hospitalityEnabled" value="0" />
 		<div class="snk-switch-field">
 			<input class="snk-switch-field__input" type="checkbox" role="switch" name="hospitalityEnabled" id="snk-hosp-enabled" value="1" <?php if (!empty($s['hospitalityEnabled'])) { ?>checked<?php } ?> />
 			<label class="snk-switch-field__label" for="snk-hosp-enabled">
 				<span class="snk-switch-field__track" aria-hidden="true"></span>
-				<span class="snk-switch-field__text"><?php p($l->t('Hospitality')); ?>
+				<span class="snk-switch-field__text"><?php p($l->t('Company treats')); ?>
 					<span class="snk-switch-field__hint"><?php p($l->t('Company treats and who may use them.')); ?></span>
 				</span>
 			</label>
@@ -59,7 +59,7 @@ $subsidyEuro = number_format($subsidyCents / 100, 2, '.', '');
 					$single = false;
 					$required = false;
 					$inlineSearch = true;
-					$listLabel = $l->t('Hospitality allowlist');
+					$listLabel = $l->t('Who can book on company');
 					$chips = $_['hospAllowChips'] ?? [];
 					$fieldId = 'snk-hosp-allow';
 					include __DIR__ . '/../snk-chip-field.php';

@@ -147,7 +147,7 @@ class LicenseService
 			$this->logger->warning('SNK2 license clear busy');
 			throw new \OCA\SnackCheck\Exception\DomainException(
 				'license_busy',
-				'License update in progress. Try again in a moment.',
+				'Please try again in a moment.',
 				409
 			);
 		}

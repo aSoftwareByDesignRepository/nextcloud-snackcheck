@@ -180,7 +180,7 @@ class UnlockService
 			$lockUntil = $this->cache->get($lockKey);
 			if (is_int($lockUntil) && $lockUntil > $this->timeFactory->getTime()) {
 				$retry = max(1, $lockUntil - $this->timeFactory->getTime());
-				throw new DomainException('unlock_lockout', 'Locked out', 429, $retry);
+				throw new DomainException('unlock_lockout', 'Too many attempts. Wait a moment and try again.', 429, $retry);
 			}
 
 			$userId = null;
@@ -302,16 +302,16 @@ class UnlockService
 		$key = 'tok:' . hash('sha256', $token);
 		$session = $this->cache->get($key);
 		if (!is_array($session) || !isset($session['userId'], $session['expiresAt'])) {
-			throw new DomainException('unlock_invalid', 'Invalid unlock token', 401);
+			throw new DomainException('unlock_invalid', 'Please verify yourself again.', 401);
 		}
 		if ((int)$session['expiresAt'] < $this->timeFactory->getTime()) {
 			$this->cache->remove($key);
-			throw new DomainException('unlock_invalid', 'Unlock token expired', 401);
+			throw new DomainException('unlock_invalid', 'Please verify yourself again.', 401);
 		}
 		if ($requiredDeviceId !== null && $requiredDeviceId !== '') {
 			$bound = (string)($session['deviceId'] ?? '');
 			if ($bound === '' || !hash_equals($bound, $requiredDeviceId)) {
-				throw new DomainException('unlock_invalid', 'Invalid unlock token', 401);
+				throw new DomainException('unlock_invalid', 'Please verify yourself again.', 401);
 			}
 		}
 		return [
@@ -348,7 +348,7 @@ class UnlockService
 			$acquired = true;
 		} catch (LockedException) {
 			// Contended — treat as soft lockout rather than racing the counter.
-			throw new DomainException('unlock_lockout', 'Locked out', 429, self::LOCKOUT_SECONDS);
+			throw new DomainException('unlock_lockout', 'Too many attempts. Wait a moment and try again.', 429, self::LOCKOUT_SECONDS);
 		}
 		try {
 			return $fn();
@@ -373,7 +373,7 @@ class UnlockService
 			$this->cache->set($lockKey, $until, $duration);
 			$this->cache->set($tierKey, $tier + 1, self::TIER_TTL_SECONDS);
 			$this->cache->remove($failKey);
-			throw new DomainException('unlock_lockout', 'Locked out', 429, $duration);
+			throw new DomainException('unlock_lockout', 'Too many attempts. Wait a moment and try again.', 429, $duration);
 		}
 	}
 }

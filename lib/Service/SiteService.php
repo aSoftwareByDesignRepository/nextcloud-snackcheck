@@ -107,7 +107,7 @@ class SiteService
 		try {
 			$this->locking->acquireLock($lockKey, ILockingProvider::LOCK_EXCLUSIVE);
 		} catch (LockedException) {
-			throw new DomainException('conflict', 'Site create in progress', 409);
+			throw new DomainException('conflict', 'Please try again in a moment.', 409);
 		}
 		try {
 			if ($this->mapper->countActive() >= self::MAX_ACTIVE) {
@@ -168,7 +168,7 @@ class SiteService
 			if (count($active) === 1) {
 				return (int)$active[0]->getId();
 			}
-			throw new DomainException('site_required', 'siteId required when multi-site is enabled', 422);
+			throw new DomainException('site_required', 'Pick a site above before logging. Each kitchen has its own catalog.', 422);
 		}
 		return (int)$this->get($requestedSiteId)->getId();
 	}

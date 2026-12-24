@@ -79,13 +79,13 @@ class RateLimitService
 			}
 		}
 		if (!$acquired) {
-			throw new DomainException('rate_limited', 'Rate limited', 429);
+			throw new DomainException('rate_limited', 'Too many attempts. Wait a moment and try again.', 429);
 		}
 		try {
 			$count = (int)($this->cache->get($bucket) ?? 0) + 1;
 			$this->cache->set($bucket, $count, self::WINDOW + 5);
 			if ($count > $limit) {
-				throw new DomainException('rate_limited', 'Rate limited', 429);
+				throw new DomainException('rate_limited', 'Too many attempts. Wait a moment and try again.', 429);
 			}
 		} finally {
 			if ($acquired) {

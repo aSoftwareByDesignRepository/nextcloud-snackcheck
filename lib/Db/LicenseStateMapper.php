@@ -64,7 +64,7 @@ class LicenseStateMapper extends QBMapper
 				if ($winner !== null && $winner->getLicenseFingerprint() === $state->getLicenseFingerprint()) {
 					return $winner;
 				}
-				throw new DomainException('conflict', 'License state updated concurrently — retry', 409);
+				throw new DomainException('conflict', 'Please try again in a moment.', 409);
 			}
 			throw $e;
 		} catch (\Throwable $e) {

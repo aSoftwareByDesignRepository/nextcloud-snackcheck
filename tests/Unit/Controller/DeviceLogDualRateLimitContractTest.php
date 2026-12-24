@@ -115,9 +115,17 @@ final class DeviceLogDualRateLimitContractTest extends TestCase
 			$rate,
 			$this->createMock(IUserManager::class),
 			$time,
+			$this->createIdentityL10n(),
 		);
 		$res = $ctrl->createLog();
 		self::assertSame(201, $res->getStatus());
+	}
+
+	private function createIdentityL10n(): \OCP\IL10N
+	{
+		$l10n = $this->createMock(\OCP\IL10N::class);
+		$l10n->method('t')->willReturnCallback(static fn (string $text) => $text);
+		return $l10n;
 	}
 
 	public function testAuthAndCreateLogSourceContracts(): void

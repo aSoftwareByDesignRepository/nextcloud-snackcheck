@@ -23,7 +23,7 @@ final class SaveSettingsValidateFirstContractTest extends TestCase
 		self::assertStringContainsString('parseEuroToCents', $src);
 		self::assertStringContainsString('Projected hospitality state', $src);
 		// First hospitality enable rejection must appear before setSubsidyAllowanceCents.
-		$failPos = strpos($src, "Company user and allowlist required'");
+		$failPos = strpos($src, "Add a company user and at least one allowlisted person before enabling company treats.'");
 		$subsidyWrite = strpos($src, 'setSubsidyAllowanceCents($subsidyCents)');
 		self::assertNotFalse($failPos);
 		self::assertNotFalse($subsidyWrite);
@@ -34,8 +34,8 @@ final class SaveSettingsValidateFirstContractTest extends TestCase
 	public function testRestrictedAccessValidatedBeforeWrites(): void
 	{
 		$src = (string)file_get_contents($this->root() . '/lib/Controller/ApiController.php');
-		self::assertStringContainsString('Add at least one allowed user or group in Restricted mode', $src);
-		$failPos = strpos($src, 'Add at least one allowed user or group in Restricted mode');
+		self::assertStringContainsString('Add at least one allowed user or group before saving Restricted mode.', $src);
+		$failPos = strpos($src, 'Add at least one allowed user or group before saving Restricted mode.');
 		$accessWrite = strpos($src, 'setAccessMode($accessMode)');
 		self::assertNotFalse($failPos);
 		self::assertNotFalse($accessWrite);

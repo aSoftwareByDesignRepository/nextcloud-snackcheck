@@ -24,7 +24,7 @@ final class GermanPrimaryL10nContractTest extends TestCase
 			'Open',
 			'Closed',
 			'Emails',
-			'Hospitality',
+			'Company treats',
 			'Stock',
 			'In fridge',
 			'Target stock',
@@ -130,7 +130,7 @@ final class GermanPrimaryL10nContractTest extends TestCase
 		self::assertSame('Rückgängig', $tr['Undo']);
 		self::assertSame('Offen', $tr['Open']);
 		self::assertSame('Geschlossen', $tr['Closed']);
-		self::assertSame('Bewirtung', $tr['Hospitality']);
+		self::assertSame('Firmenbewirtung', $tr['Company treats']);
 		self::assertSame('Snack finden…', $tr['Find a snack…']);
 		self::assertSame('Küchen-Tablet', $tr['Kitchen tablet']);
 		self::assertSame('Zugangskontrolle', $tr['Access control']);

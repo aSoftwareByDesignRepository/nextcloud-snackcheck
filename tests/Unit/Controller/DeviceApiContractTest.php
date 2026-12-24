@@ -993,9 +993,17 @@ final class DeviceApiContractTest extends TestCase
 			$rateLimit ?? $this->createMock(RateLimitService::class),
 			$users ?? $this->createMock(IUserManager::class),
 			$time,
+			$this->createIdentityL10n(),
 		);
 		$ctrl->forcedJsonBody = $jsonBody;
 		return $ctrl;
+	}
+
+	private function createIdentityL10n(): \OCP\IL10N
+	{
+		$l10n = $this->createMock(\OCP\IL10N::class);
+		$l10n->method('t')->willReturnCallback(static fn (string $text) => $text);
+		return $l10n;
 	}
 }
 

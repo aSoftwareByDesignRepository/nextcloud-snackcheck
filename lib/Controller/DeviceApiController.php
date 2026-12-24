@@ -17,6 +17,7 @@ use OCA\SnackCheck\Service\SettingsService;
 use OCA\SnackCheck\Service\SiteService;
 use OCA\SnackCheck\Service\TerminalDeviceService;
 use OCA\SnackCheck\Service\UnlockService;
+use OCA\SnackCheck\Support\WireText;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
@@ -24,6 +25,7 @@ use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\DataDisplayResponse;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Utility\ITimeFactory;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IUserManager;
 
@@ -50,6 +52,7 @@ class DeviceApiController extends Controller
 		private readonly RateLimitService $rateLimit,
 		private readonly IUserManager $userManager,
 		private readonly ITimeFactory $timeFactory,
+		private readonly IL10N $l10n,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -311,13 +314,13 @@ class DeviceApiController extends Controller
 		try {
 			$device = $this->authenticateDevice();
 			if (!$this->settings->isExpenseEnabled()) {
-				throw new DomainException('expense_disabled', 'Expenses disabled', 403);
+				throw new DomainException('expense_disabled', 'Expenses are not enabled.', 403);
 			}
 			if (!$this->settings->isExpenseKioskEntryEnabled()) {
-				throw new DomainException('expense_kiosk_disabled', 'Kiosk expense entry disabled', 403);
+				throw new DomainException('expense_kiosk_disabled', 'Expenses are not enabled on this device.', 403);
 			}
 			if ($this->settings->getExpenseRoutingStored() === SettingsService::EXPENSE_ROUTING_CLAIM) {
-				throw new DomainException('expense_kiosk_disabled', 'Kiosk expense entry disabled', 403);
+				throw new DomainException('expense_kiosk_disabled', 'Expenses are not enabled on this device.', 403);
 			}
 			$body = $this->jsonBody();
 			$siteId = (int)$device->getSiteId();
@@ -334,7 +337,7 @@ class DeviceApiController extends Controller
 				$qr = isset($body['qrPayload']) ? (string)$body['qrPayload'] : null;
 				$nfc = isset($body['nfcPayload']) ? (string)$body['nfcPayload'] : null;
 				if (($pin === null || $pin === '') && ($qr === null || $qr === '') && ($nfc === null || $nfc === '')) {
-					throw new DomainException('unlock_required', 'Step-up required', 403);
+					throw new DomainException('unlock_required', 'Please verify yourself again.', 403);
 				}
 				// US-009 AC-3: the session itself must be a live kitchen admin —
 				// a non-manager's session can never proxy, whatever the secret.
@@ -355,7 +358,7 @@ class DeviceApiController extends Controller
 				} catch (DomainException $e) {
 					// Same shape as an unlockVerify failure — no distinct oracle.
 					if ($e->errorCode === 'unlock_invalid') {
-						throw new DomainException('unlock_required', 'Step-up required', 403);
+						throw new DomainException('unlock_required', 'Please verify yourself again.', 403);
 					}
 					throw $e;
 				}
@@ -374,7 +377,7 @@ class DeviceApiController extends Controller
 			}
 			$amount = $body['amountCents'] ?? null;
 			if (!is_int($amount) || $amount <= 0 || $amount > ConsumptionLogService::EXPENSE_MAX_CENTS) {
-				throw new DomainException('amount_invalid', 'Invalid amount', 422);
+				throw new DomainException('amount_invalid', 'Enter a valid amount.', 422);
 			}
 			$idem = (string)($this->request->getHeader('Idempotency-Key')
 				?: ($body['idempotencyKey'] ?? ''));
@@ -599,7 +602,7 @@ class DeviceApiController extends Controller
 	private function assertLiveAppAccess(string $userId): void
 	{
 		if (!$this->access->canAccessApp($userId)) {
-			throw new DomainException('unlock_invalid', 'Unlock invalid', 401);
+			throw new DomainException('unlock_invalid', 'Invalid unlock', 401);
 		}
 	}
 
@@ -709,7 +712,7 @@ class DeviceApiController extends Controller
 			$body = [
 				'code' => $e->errorCode,
 				'error' => $e->errorCode,
-				'message' => $e->getMessage(),
+				'message' => WireText::translate($this->l10n, $e->getMessage()),
 				'ok' => false,
 			];
 			$retry = $e->retryAfterSeconds;

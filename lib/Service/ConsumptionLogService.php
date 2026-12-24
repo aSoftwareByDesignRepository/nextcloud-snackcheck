@@ -76,7 +76,7 @@ class ConsumptionLogService
 			$bodyHash = $this->requestFingerprint($input);
 			$stored = $this->storedFingerprint($existing);
 			if (!hash_equals($bodyHash, $stored)) {
-				throw new DomainException('idempotency_conflict', 'Idempotency conflict', 409);
+				throw new DomainException('idempotency_conflict', 'This was already submitted with different details. Nothing was duplicated.', 409);
 			}
 			$age = $this->timeFactory->getTime() - ($existing->getCreatedAt()?->getTimestamp() ?? 0);
 			if ($age > self::IDEMPOTENCY_TTL_HOURS * 3600) {
@@ -91,7 +91,7 @@ class ConsumptionLogService
 			$period = $this->periods->getOpenOrFail();
 			$locked = $this->periodMapper->lockRow((int)$period->getId());
 			if ($locked === null || $locked->getState() !== 'open') {
-				throw new DomainException('period_closed', 'Period closed', 409);
+				throw new DomainException('period_closed', 'Period closed. Ask a kitchen admin to open the next period before logging.', 409);
 			}
 
 			// Re-check idempotency inside transaction — still enforce fingerprint (race safety).
@@ -100,7 +100,7 @@ class ConsumptionLogService
 				$bodyHash = $this->requestFingerprint($input);
 				$stored = $this->storedFingerprint($existing2);
 				if (!hash_equals($bodyHash, $stored)) {
-					throw new DomainException('idempotency_conflict', 'Idempotency conflict', 409);
+					throw new DomainException('idempotency_conflict', 'This was already submitted with different details. Nothing was duplicated.', 409);
 				}
 				$this->db->commit();
 				return ['log' => $existing2, 'replay' => true, 'httpStatus' => 200];
@@ -110,7 +110,7 @@ class ConsumptionLogService
 			// Lock order: period row → catalog row (never reverse — avoids deadlock with close/create).
 			$item = $this->catalog->getForUpdate($itemId);
 			if ((int)$item->getActive() !== 1) {
-				throw new DomainException('item_inactive', 'Item inactive', 422);
+				throw new DomainException('item_inactive', 'That snack is no longer available.', 422);
 			}
 			if ((int)$item->getSiteId() !== $siteId) {
 				// Uniform 404 — an itemId from another kitchen must be indistinguishable
@@ -163,7 +163,7 @@ class ConsumptionLogService
 					$bodyHash = $this->requestFingerprint($input);
 					$stored = $this->storedFingerprint($again);
 					if (!hash_equals($bodyHash, $stored)) {
-						throw new DomainException('idempotency_conflict', 'Idempotency conflict', 409);
+						throw new DomainException('idempotency_conflict', 'This was already submitted with different details. Nothing was duplicated.', 409);
 					}
 					return ['log' => $again, 'replay' => true, 'httpStatus' => 200];
 				}
@@ -209,13 +209,13 @@ class ConsumptionLogService
 			throw new DomainException('validation_failed', 'Idempotency key required', 422);
 		}
 		if (!$this->settings->isExpenseEnabled()) {
-			throw new DomainException('expense_disabled', 'Expenses disabled', 403);
+			throw new DomainException('expense_disabled', 'Expenses are not enabled.', 403);
 		}
 		if ($amount <= 0 || $amount > self::EXPENSE_MAX_CENTS) {
-			throw new DomainException('amount_invalid', 'Invalid amount', 422);
+			throw new DomainException('amount_invalid', 'Enter a valid amount.', 422);
 		}
 		if (mb_strlen($reason) < 3 || mb_strlen($reason) > self::REASON_MAX_LEN) {
-			throw new DomainException('expense_reason_required', 'Expense reason required', 422);
+			throw new DomainException('expense_reason_required', 'Reason needs at least 3 characters', 422);
 		}
 
 		// Attribution: explicit different target = manager/facade credit; otherwise self.
@@ -234,11 +234,11 @@ class ConsumptionLogService
 		} else {
 			if (!$facade) {
 				if (!$this->settings->isExpenseSelfEntryEnabled()) {
-					throw new DomainException('expense_self_entry_disabled', 'Self expense entry disabled', 403);
+					throw new DomainException('expense_self_entry_disabled', 'You cannot record expenses yourself. Ask a kitchen admin.', 403);
 				}
 				$cap = $this->settings->getExpenseSelfEntryMaxCents();
 				if ($cap > 0 && $amount > $cap) {
-					throw new DomainException('amount_over_self_limit', 'Amount over self-entry limit', 422);
+					throw new DomainException('amount_over_self_limit', 'That amount is over your limit. Ask a kitchen admin.', 422);
 				}
 			}
 			$userId = $actor;
@@ -249,7 +249,7 @@ class ConsumptionLogService
 		$existing = $this->mapper->findByIdempotencyKey($key);
 		if ($existing !== null) {
 			if (!hash_equals($fingerprint, $this->storedExpenseFingerprint($existing))) {
-				throw new DomainException('idempotency_conflict', 'Idempotency conflict', 409);
+				throw new DomainException('idempotency_conflict', 'This was already submitted with different details. Nothing was duplicated.', 409);
 			}
 			$age = $this->timeFactory->getTime() - ($existing->getCreatedAt()?->getTimestamp() ?? 0);
 			if ($age > self::IDEMPOTENCY_TTL_HOURS * 3600) {
@@ -263,12 +263,12 @@ class ConsumptionLogService
 			$period = $this->periods->getOpenOrFail();
 			$locked = $this->periodMapper->lockRow((int)$period->getId());
 			if ($locked === null || $locked->getState() !== 'open') {
-				throw new DomainException('period_closed', 'Period closed', 409);
+				throw new DomainException('period_closed', 'Period closed. Ask a kitchen admin to open the next period before logging.', 409);
 			}
 			$existing2 = $this->mapper->findByIdempotencyKey($key);
 			if ($existing2 !== null) {
 				if (!hash_equals($fingerprint, $this->storedExpenseFingerprint($existing2))) {
-					throw new DomainException('idempotency_conflict', 'Idempotency conflict', 409);
+					throw new DomainException('idempotency_conflict', 'This was already submitted with different details. Nothing was duplicated.', 409);
 				}
 				$this->db->commit();
 				return ['log' => $existing2, 'replay' => true, 'httpStatus' => 200];
@@ -323,7 +323,7 @@ class ConsumptionLogService
 				$again = $this->mapper->findByIdempotencyKey($key);
 				if ($again !== null) {
 					if (!hash_equals($fingerprint, $this->storedExpenseFingerprint($again))) {
-						throw new DomainException('idempotency_conflict', 'Idempotency conflict', 409);
+						throw new DomainException('idempotency_conflict', 'This was already submitted with different details. Nothing was duplicated.', 409);
 					}
 					return ['log' => $again, 'replay' => true, 'httpStatus' => 200];
 				}
@@ -441,10 +441,10 @@ class ConsumptionLogService
 	): ConsumptionLog {
 		$reason = trim($reason);
 		if (mb_strlen($reason) < 3) {
-			throw new DomainException('validation_failed', 'Void reason required', 422);
+			throw new DomainException('validation_failed', 'Reason needs at least 3 characters', 422);
 		}
 		if (mb_strlen($reason) > self::REASON_MAX_LEN) {
-			throw new DomainException('validation_failed', 'Void reason too long', 422);
+			throw new DomainException('validation_failed', 'The reason must be 500 characters or fewer.', 422);
 		}
 		$this->db->beginTransaction();
 		try {
@@ -465,7 +465,7 @@ class ConsumptionLogService
 				// Facade void only ever touches its own claim-credit rows.
 				if ($log->getBillingBucket() !== SubsidyService::BUCKET_PERSONAL_CREDIT
 					|| $log->getSource() !== 'expense_claim') {
-					throw new DomainException('managed_externally', 'Not an expense-claim credit', 409);
+					throw new DomainException('managed_externally', 'This credit is managed by ExpenseCheck, void it there.', 409);
 				}
 			} elseif ($enforceSelfUndoWindow) {
 				// Permission + undo TTL under the same row lock (closes TOCTOU on window expiry).
@@ -551,10 +551,10 @@ class ConsumptionLogService
 	{
 		if ($mode === 'hospitality') {
 			if (!$this->settings->isHospitalityEnabled()) {
-				throw new DomainException('hospitality_disabled', 'Hospitality disabled', 403);
+				throw new DomainException('hospitality_disabled', 'You cannot book on company.', 403);
 			}
 			if (!$this->hospAllow->isAllowed($actor)) {
-				throw new DomainException('permission_denied', 'Not on hospitality allowlist', 403);
+				throw new DomainException('permission_denied', 'You cannot book on company.', 403);
 			}
 			$company = $this->settings->getHospitalityCompanyUserId();
 			if ($company === '') {
@@ -565,10 +565,10 @@ class ConsumptionLogService
 			}
 			$reason = trim((string)($input['hospitalityReason'] ?? ''));
 			if (mb_strlen($reason) < 3) {
-				throw new DomainException('validation_failed', 'Hospitality reason required', 422);
+				throw new DomainException('validation_failed', 'Reason needs at least 3 characters', 422);
 			}
 			if (mb_strlen($reason) > self::REASON_MAX_LEN) {
-				throw new DomainException('validation_failed', 'Hospitality reason too long', 422);
+				throw new DomainException('validation_failed', 'The reason must be 500 characters or fewer.', 422);
 			}
 			$src = str_starts_with($source, 'hospitality') ? $source : (
 				$source === 'terminal' ? 'hospitality_terminal' : 'hospitality_web'
@@ -591,10 +591,10 @@ class ConsumptionLogService
 				throw new DomainException('validation_failed', 'Cannot log for this user', 422);
 			}
 			if (mb_strlen($reason) < 3) {
-				throw new DomainException('proxy_reason_required', 'Proxy reason required', 422);
+				throw new DomainException('proxy_reason_required', 'Reason needs at least 3 characters', 422);
 			}
 			if (mb_strlen($reason) > self::REASON_MAX_LEN) {
-				throw new DomainException('validation_failed', 'Proxy reason too long', 422);
+				throw new DomainException('validation_failed', 'The reason must be 500 characters or fewer.', 422);
 			}
 			// US-008: proxy target must pass the SnackCheck access door.
 			if (!$this->access->canAccessApp($target)) {

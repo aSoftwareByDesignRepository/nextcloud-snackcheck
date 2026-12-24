@@ -6,6 +6,7 @@ namespace OCA\SnackCheck\Controller;
 
 use OCA\SnackCheck\Exception\DomainException;
 use OCA\SnackCheck\Exception\PaymentRequiredException;
+use OCA\SnackCheck\Support\WireText;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 
@@ -22,7 +23,7 @@ trait ApiJsonTrait
 			'ok' => false,
 			'error' => [
 				'code' => $code,
-				'message' => $message ?? $code,
+				'message' => $message === null ? $code : WireText::translate($this->l10n, $message),
 			],
 		];
 		if ($status === Http::STATUS_PAYMENT_REQUIRED) {
@@ -49,6 +50,6 @@ trait ApiJsonTrait
 			}
 			return $res;
 		}
-		return $this->fail('server_error', Http::STATUS_INTERNAL_SERVER_ERROR, 'Unexpected error');
+		return $this->fail('server_error', Http::STATUS_INTERNAL_SERVER_ERROR, 'Something went wrong. Please try again.');
 	}
 }

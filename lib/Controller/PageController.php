@@ -849,7 +849,7 @@ class PageController extends Controller
 			$nav[] = ['id' => 'settings', 'label' => 'Settings', 'route' => 'snackcheck.page.settingsIndex', 'group' => 'admin', 'icon' => 'settings', 'hint' => 'Access & rules'];
 		}
 		if ($this->settings->isHospitalityEnabled() && $this->access->isKitchenManager($userId)) {
-			$nav[] = ['id' => 'hospitality', 'label' => 'Hospitality', 'route' => 'snackcheck.page.hospitality', 'group' => 'money', 'icon' => 'coffee', 'hint' => 'Company treats'];
+			$nav[] = ['id' => 'hospitality', 'label' => 'Company treats', 'route' => 'snackcheck.page.hospitality', 'group' => 'money', 'icon' => 'coffee', 'hint' => 'Company treats'];
 		}
 		return $nav;
 	}

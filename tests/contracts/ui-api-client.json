@@ -9,7 +9,7 @@
       "server": [
         {
           "file": "lib/Service/ConsumptionLogService.php",
-          "needles": ["proxy_reason_required", "Proxy reason required"]
+          "needles": ["proxy_reason_required", "Reason needs at least 3 characters"]
         },
         {
           "file": "lib/Controller/ApiController.php",
@@ -39,7 +39,7 @@
       "server": [
         {
           "file": "lib/Service/ConsumptionLogService.php",
-          "needles": ["Hospitality reason required"]
+          "needles": ["validation_failed", "Reason needs at least 3 characters"]
         },
         {
           "file": "lib/Controller/ApiController.php",
@@ -69,7 +69,7 @@
       "server": [
         {
           "file": "lib/Service/ConsumptionLogService.php",
-          "needles": ["Void reason required"]
+          "needles": ["validation_failed", "Reason needs at least 3 characters"]
         },
         {
           "file": "lib/Controller/ApiController.php",

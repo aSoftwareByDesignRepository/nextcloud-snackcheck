@@ -9,14 +9,21 @@ use OCA\SnackCheck\Exception\DomainException;
 use OCA\SnackCheck\Exception\PaymentRequiredException;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IL10N;
 use PHPUnit\Framework\TestCase;
 
 final class ApiJsonTraitWebNever402Test extends TestCase
 {
 	private function subject(): object
 	{
-		return new class {
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willReturnCallback(static fn (string $text, $parameters = []) => $text);
+		return new class($l10n) {
 			use ApiJsonTrait;
+
+			public function __construct(private readonly IL10N $l10n)
+			{
+			}
 
 			public function expose(\Throwable $e): JSONResponse
 			{

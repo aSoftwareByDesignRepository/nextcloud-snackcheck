@@ -153,7 +153,7 @@ class AccessControlService
 			}
 			throw new \OCA\SnackCheck\Exception\DomainException(
 				'site_required',
-				'siteId required when multi-site is enabled',
+				'Pick a site above before logging. Each kitchen has its own catalog.',
 				422,
 			);
 		}

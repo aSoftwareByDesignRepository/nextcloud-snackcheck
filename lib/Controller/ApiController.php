@@ -185,7 +185,7 @@ class ApiController extends Controller
 			// createExpense and must never skip SNK's own reason floor.
 			$expenseReason = trim((string)($this->request->getParam('expenseReason') ?? ''));
 			if (mb_strlen($expenseReason) < 3 || mb_strlen($expenseReason) > ConsumptionLogService::REASON_MAX_LEN) {
-				throw new DomainException('expense_reason_required', 'Expense reason required', 422);
+				throw new DomainException('expense_reason_required', 'Reason needs at least 3 characters', 422);
 			}
 			$target = trim((string)($this->request->getParam('targetUserId') ?? ''));
 			$isAdminEntry = $target !== '' && $target !== $user;
@@ -242,23 +242,23 @@ class ApiController extends Controller
 			try {
 				$normalized = str_replace([' ', ','], ['', '.'], trim((string)$euro));
 				if (preg_match('/\.\d{3,}$/', $normalized) === 1) {
-					throw new \OCA\SnackCheck\Exception\DomainException('amount_invalid', 'Invalid amount', 422);
+					throw new \OCA\SnackCheck\Exception\DomainException('amount_invalid', 'Enter a valid amount.', 422);
 				}
 				$cents = $this->parseEuroToCents((string)$euro);
 			} catch (\OCA\SnackCheck\Exception\DomainException $e) {
-				throw new \OCA\SnackCheck\Exception\DomainException('amount_invalid', 'Invalid amount', 422);
+				throw new \OCA\SnackCheck\Exception\DomainException('amount_invalid', 'Enter a valid amount.', 422);
 			}
 		} else {
 			$raw = $this->request->getParam('amountCents');
 			if (is_bool($raw) || is_float($raw)
 				|| (is_string($raw) && preg_match('/^\d+$/', trim($raw)) !== 1)
 				|| (!is_int($raw) && !is_string($raw))) {
-				throw new \OCA\SnackCheck\Exception\DomainException('amount_invalid', 'Invalid amount', 422);
+				throw new \OCA\SnackCheck\Exception\DomainException('amount_invalid', 'Enter a valid amount.', 422);
 			}
 			$cents = is_int($raw) ? $raw : (int)trim((string)$raw);
 		}
 		if ($cents <= 0 || $cents > ConsumptionLogService::EXPENSE_MAX_CENTS) {
-			throw new \OCA\SnackCheck\Exception\DomainException('amount_invalid', 'Invalid amount', 422);
+			throw new \OCA\SnackCheck\Exception\DomainException('amount_invalid', 'Enter a valid amount.', 422);
 		}
 		return $cents;
 	}
@@ -326,7 +326,7 @@ class ApiController extends Controller
 		$ccId = $this->settings->getExpenseClaimCostCenterId();
 		$bridge = $this->claimsBridge;
 		if ($bridge === null || !$bridge->routingReady($catId, $ccId)) {
-			throw new DomainException('expense_route_unavailable', 'ExpenseCheck unavailable', 409);
+			throw new DomainException('expense_route_unavailable', 'Expense claims are unavailable right now. Try again later.', 409);
 		}
 		// Deterministic per dialog-open: the client reuses the idempotency key it
 		// already sends, so a resubmit/double-click yields the same source_ref —
@@ -534,7 +534,11 @@ class ApiController extends Controller
 			$this->access->assertAppAdmin($user);
 			$ok = $this->license->applyLicenseKey((string)$this->request->getParam('licenseKey'));
 			if (!$ok) {
-				return $this->fail($this->license->getLastApplyErrorCode() ?: 'INVALID_FORMAT', 422);
+				return $this->fail(
+					$this->license->getLastApplyErrorCode() ?: 'INVALID_FORMAT',
+					422,
+					$this->licenseApplyMessage($this->license->getLastApplyErrorCode() ?: 'INVALID_FORMAT'),
+				);
 			}
 			$summary = $this->license->getLicenseSummary();
 			$trimmed = $this->enforcement->trimTerminalsToLimit((int)($summary['terminalDevices'] ?? 0));
@@ -567,7 +571,11 @@ class ApiController extends Controller
 			$result = $this->terminals->register($user, (string)$this->request->getParam('label'), $siteId);
 			if (!$result['ok']) {
 				$status = ($result['error'] ?? '') === 'terminal_limit_reached' ? 422 : 400;
-				return $this->fail((string)$result['error'], $status);
+				return $this->fail(
+					(string)$result['error'],
+					$status,
+					$this->terminalErrorMessage((string)$result['error'], 'Could not register device.'),
+				);
 			}
 			return $this->ok($result, Http::STATUS_CREATED);
 		} catch (\Throwable $e) {
@@ -583,7 +591,11 @@ class ApiController extends Controller
 			$this->access->assertAppAdmin($user);
 			$result = $this->terminals->revoke((int)$this->request->getParam('deviceId'), $user);
 			if (!$result['ok']) {
-				return $this->fail((string)$result['error'], 404);
+				return $this->fail(
+					(string)$result['error'],
+					404,
+					$this->terminalErrorMessage((string)$result['error'], 'Could not revoke device.'),
+				);
 			}
 			return $this->ok();
 		} catch (\Throwable $e) {
@@ -606,11 +618,11 @@ class ApiController extends Controller
 			if ($this->request->getParam('subsidyAllowanceCents') !== null) {
 				$rawCents = $this->request->getParam('subsidyAllowanceCents');
 				if (is_string($rawCents) && preg_match('/[eE]/', $rawCents) === 1) {
-					return $this->fail('validation_failed', 422, 'Invalid subsidy amount');
+					return $this->fail('validation_failed', 422, 'Enter a valid amount.');
 				}
 				$cents = (int)$rawCents;
 				if ($cents < 0 || $cents > 100_000_000) {
-					return $this->fail('validation_failed', 422, 'Invalid subsidy amount');
+					return $this->fail('validation_failed', 422, 'Enter a valid amount.');
 				}
 				$subsidyCents = $cents;
 			}
@@ -626,7 +638,7 @@ class ApiController extends Controller
 					$allow = $this->request->getParam('hospitalityAllowedUserIds');
 					$allowList = is_array($allow) ? $allow : (is_string($allow) ? $this->csvList($allow) : $this->hospAllow->listUserIds());
 					if (trim($company) === '' || $allowList === []) {
-						return $this->fail('validation_failed', 422, 'Company user and allowlist required');
+						return $this->fail('validation_failed', 422, 'Add a company user and allowlist, or Save will leave company treats off.');
 					}
 					$hospCompany = $this->requireExistingUser($company);
 					$hospAllowList = $this->requireExistingUsers($allowList);
@@ -735,7 +747,7 @@ class ApiController extends Controller
 				// the read path additionally force-degrades to ledger when it vanishes.
 				if ($r === SettingsService::EXPENSE_ROUTING_CLAIM
 					&& !($this->claimsBridge?->capabilityPresent() ?? false)) {
-					return $this->fail('validation_failed', 422, 'ExpenseCheck unavailable');
+					return $this->fail('validation_failed', 422, 'Expense claims are unavailable right now. Try again later.');
 				}
 				$expenseRouting = $r;
 			}
@@ -762,13 +774,13 @@ class ApiController extends Controller
 				?? ($allowUpdate !== null ? $allowUpdate : $this->hospAllow->listUserIds());
 			if ($projectedOn) {
 				if (trim((string)$projectedCompany) === '' || $projectedAllow === []) {
-					return $this->fail('validation_failed', 422, 'Company user and allowlist required while hospitality is enabled');
+					return $this->fail('validation_failed', 422, 'Add a company user and at least one allowlisted person before enabling company treats.');
 				}
 				if ($companyUpdate !== null && $companyUpdate !== '') {
 					$companyUpdate = $this->requireExistingUser($companyUpdate);
 					$projectedCompany = $companyUpdate;
 				} elseif ($hospCompany === null && $this->userManager->get((string)$projectedCompany) === null) {
-					return $this->fail('validation_failed', 422, 'Company user and allowlist required while hospitality is enabled');
+					return $this->fail('validation_failed', 422, 'Add a company user and at least one allowlisted person before enabling company treats.');
 				}
 				if ($allowUpdate !== null) {
 					$allowUpdate = $this->requireExistingUsers($allowUpdate);
@@ -780,7 +792,7 @@ class ApiController extends Controller
 			$projectedAccessUsers = $accessUsers ?? $this->settings->getAccessUsers();
 			$projectedAccessGroups = $accessGroups ?? $this->settings->getAccessGroups();
 			if ($projectedAccessMode === 'listed' && $projectedAccessUsers === [] && $projectedAccessGroups === []) {
-				return $this->fail('validation_failed', 422, 'Add at least one allowed user or group in Restricted mode');
+				return $this->fail('validation_failed', 422, 'Add at least one allowed user or group before saving Restricted mode.');
 			}
 
 			// --- apply (no validation returns after this point) ---
@@ -914,7 +926,7 @@ class ApiController extends Controller
 			$this->access->assertCanManageSite($user, (int)$existing->getSiteId());
 			$file = $this->request->getUploadedFile('image');
 			if (!is_array($file)) {
-				throw new \OCA\SnackCheck\Exception\DomainException('upload_failed', 'Upload failed', 422);
+				throw new \OCA\SnackCheck\Exception\DomainException('upload_failed', 'Could not upload the photo.', 422);
 			}
 			$item = $this->catalogImages->upload($id, $file, $user);
 			return $this->ok([
@@ -1489,6 +1501,29 @@ class ApiController extends Controller
 		return array_values(array_unique($out));
 	}
 
+	private function licenseApplyMessage(string $code): string
+	{
+		return match ($code) {
+			'INVALID_FORMAT' => 'The license key format is invalid. Please paste the complete key as a single line.',
+			'INVALID_SIGNATURE' => 'License signature could not be verified. Please check that you copied the complete, unchanged key.',
+			'EXPIRED' => 'This license has expired. Apply a new SNK2 key.',
+			'license_busy' => 'Please try again in a moment.',
+			default => 'The license key is invalid. Please check the key and try again.',
+		};
+	}
+
+	private function terminalErrorMessage(string $code, string $fallback): string
+	{
+		return match ($code) {
+			'invalid_label' => 'Please check your entries and try again.',
+			'invalid_site' => 'Invalid site',
+			'no_terminal_plan' => 'Apply an active SNK2 key with tablet seats before registering a device.',
+			'terminal_limit_reached' => 'All device slots are in use. Revoke a device or upgrade your license.',
+			'terminal_not_found' => 'Device not found',
+			default => $fallback,
+		};
+	}
+
 	private function uid(): string
 	{
 		$u = $this->userSession->getUser();
@@ -1522,18 +1557,18 @@ class ApiController extends Controller
 	{
 		$normalized = str_replace([' ', ','], ['', '.'], trim($raw));
 		if ($normalized === '' || preg_match('/[eE]/', $normalized) === 1) {
-			throw new \OCA\SnackCheck\Exception\DomainException('validation_failed', 'Invalid subsidy amount', 422);
+			throw new \OCA\SnackCheck\Exception\DomainException('validation_failed', 'Enter a valid amount.', 422);
 		}
 		if (!preg_match('/^-?\d+(\.\d+)?$/', $normalized)) {
-			throw new \OCA\SnackCheck\Exception\DomainException('validation_failed', 'Invalid subsidy amount', 422);
+			throw new \OCA\SnackCheck\Exception\DomainException('validation_failed', 'Enter a valid amount.', 422);
 		}
 		$euro = (float)$normalized;
 		if ($euro < 0 || $euro > 1_000_000) {
-			throw new \OCA\SnackCheck\Exception\DomainException('validation_failed', 'Invalid subsidy amount', 422);
+			throw new \OCA\SnackCheck\Exception\DomainException('validation_failed', 'Enter a valid amount.', 422);
 		}
 		$cents = (int)round($euro * 100);
 		if ($cents < 0 || $cents > 100_000_000) {
-			throw new \OCA\SnackCheck\Exception\DomainException('validation_failed', 'Invalid subsidy amount', 422);
+			throw new \OCA\SnackCheck\Exception\DomainException('validation_failed', 'Enter a valid amount.', 422);
 		}
 		return $cents;
 	}

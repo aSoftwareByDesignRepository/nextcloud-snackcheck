@@ -27,7 +27,7 @@ $pageMeta = [
 	'sites' => ['title' => $l->t('Sites'), 'help' => $l->t('Kitchens and who manages them.'), 'icon' => 'building-2'],
 	'audit' => ['title' => $l->t('Audit'), 'help' => $l->t('Who changed what, and when.'), 'icon' => 'clipboard-list'],
 	'settings' => ['title' => $l->t('Settings'), 'help' => $l->t('Access, subsidy, emails, and license.'), 'icon' => 'settings'],
-	'hospitality' => ['title' => $l->t('Hospitality'), 'help' => $l->t('Company treats and who may use them.'), 'icon' => 'coffee'],
+	'hospitality' => ['title' => $l->t('Company treats'), 'help' => $l->t('Company treats and who may use them.'), 'icon' => 'coffee'],
 ];
 $meta = $pageMeta[$pageId] ?? ['title' => $l->t('SnackCheck'), 'help' => '', 'icon' => 'fridge'];
 $pageTitle = (string)($_['pageTitle'] ?? $meta['title']);

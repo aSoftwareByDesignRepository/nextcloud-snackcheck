@@ -30,9 +30,14 @@ final class AccessControlSiteRequiredTest extends TestCase
 		$sites->method('listActive')->willReturn([$a, $b]);
 
 		$acl = new AccessControlService($settings, $groups, $sites);
-		$this->expectException(DomainException::class);
-		$this->expectExceptionMessage('siteId required');
-		$acl->resolveManagedSiteId('admin', null);
+		try {
+			$acl->resolveManagedSiteId('admin', null);
+			self::fail('expected site_required DomainException');
+		} catch (DomainException $e) {
+			self::assertSame('site_required', $e->errorCode);
+			self::assertSame(422, $e->httpStatus);
+			self::assertNotSame('', trim($e->getMessage()));
+		}
 	}
 
 	public function testSingleVisibleSiteStillResolves(): void

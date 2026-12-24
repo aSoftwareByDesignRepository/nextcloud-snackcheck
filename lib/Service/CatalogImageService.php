@@ -48,25 +48,25 @@ class CatalogImageService
 		if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
 			|| !is_string($file['tmp_name'] ?? null)
 			|| !is_uploaded_file($file['tmp_name'])) {
-			throw new DomainException('upload_failed', 'Upload failed', 422);
+			throw new DomainException('upload_failed', 'Could not upload the photo.', 422);
 		}
 		$size = (int)($file['size'] ?? 0);
 		if ($size <= 0 || $size > self::MAX_BYTES) {
-			throw new DomainException('photo_too_large', 'Photo too large (max 2 MB)', 422);
+			throw new DomainException('photo_too_large', 'The photo is too large. Maximum size is 2 MB.', 422);
 		}
 		$raw = file_get_contents($file['tmp_name']);
 		if ($raw === false || $raw === '') {
-			throw new DomainException('upload_failed', 'Upload failed', 422);
+			throw new DomainException('upload_failed', 'Could not upload the photo.', 422);
 		}
 		$info = @getimagesizefromstring($raw);
 		if ($info === false || !isset(self::ALLOWED[(string)($info['mime'] ?? '')])) {
-			throw new DomainException('photo_type_invalid', 'Only JPEG, PNG, or WebP photos are allowed', 422);
+			throw new DomainException('photo_type_invalid', 'Only JPEG, PNG, or WebP photos are allowed.', 422);
 		}
 		$mime = (string)$info['mime'];
 		$w = (int)$info[0];
 		$h = (int)$info[1];
 		if ($w < 16 || $h < 16 || $w > 8000 || $h > 8000) {
-			throw new DomainException('photo_type_invalid', 'Only JPEG, PNG, or WebP photos are allowed', 422);
+			throw new DomainException('photo_type_invalid', 'Only JPEG, PNG, or WebP photos are allowed.', 422);
 		}
 		$clean = $this->reencode($raw, $mime);
 		$ext = self::ALLOWED[$mime];
@@ -137,15 +137,15 @@ class CatalogImageService
 		$name = $item->getImageName();
 		$mime = $item->getImageMime();
 		if (!is_string($name) || $name === '' || !is_string($mime) || $mime === '') {
-			throw new DomainException('photo_not_found', 'No photo for this item', 404);
+			throw new DomainException('photo_not_found', 'No photo for this item.', 404);
 		}
 		if (!preg_match('/^item-\d+-[a-f0-9]{16}\.(jpg|png|webp)$/', $name)) {
-			throw new DomainException('photo_not_found', 'No photo for this item', 404);
+			throw new DomainException('photo_not_found', 'No photo for this item.', 404);
 		}
 		try {
 			$content = $this->folder()->getFile($name)->getContent();
 		} catch (FilesNotFoundException) {
-			throw new DomainException('photo_not_found', 'No photo for this item', 404);
+			throw new DomainException('photo_not_found', 'No photo for this item.', 404);
 		}
 		return ['content' => $content, 'mime' => $mime, 'name' => $name];
 	}
@@ -185,7 +185,7 @@ class CatalogImageService
 	{
 		$img = @imagecreatefromstring($raw);
 		if ($img === false) {
-			throw new DomainException('photo_type_invalid', 'Only JPEG, PNG, or WebP photos are allowed', 422);
+			throw new DomainException('photo_type_invalid', 'Only JPEG, PNG, or WebP photos are allowed.', 422);
 		}
 		ob_start();
 		$ok = match ($mime) {
@@ -197,10 +197,10 @@ class CatalogImageService
 		imagedestroy($img);
 		$out = ob_get_clean();
 		if ($ok === false || $out === false || $out === '') {
-			throw new DomainException('photo_type_invalid', 'Only JPEG, PNG, or WebP photos are allowed', 422);
+			throw new DomainException('photo_type_invalid', 'Only JPEG, PNG, or WebP photos are allowed.', 422);
 		}
 		if (strlen($out) > self::MAX_BYTES) {
-			throw new DomainException('photo_too_large', 'Photo too large (max 2 MB)', 422);
+			throw new DomainException('photo_too_large', 'The photo is too large. Maximum size is 2 MB.', 422);
 		}
 		return $out;
 	}

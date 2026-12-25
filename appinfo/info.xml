@@ -414,7 +414,7 @@ SnackCheck 讓每個人都能以一次輕點，在自己的 Nextcloud 帳戶記�
 ]]></description>
 	<description lang="pt-br"><![CDATA[O SnackCheck registra os lanches e as bebidas consumidos na cozinha do escritório. A pessoa aponta o item com um toque no tablet da cozinha ou no aplicativo web do Nextcloud, e o saldo de cada uma fica sempre visível. No fechamento do mês você exporta totais exatos ao centavo para a folha de pagamento, com o subsídio do empregador e as despesas de representação da empresa em linhas separadas. Em instalações com várias unidades, o estoque e os responsáveis são mantidos por unidade. O aplicativo web usa a licença AGPL-3.0-or-later; cada tablet de cozinha precisa de uma licença de dispositivo.]]></description>
 
-	<version>1.2.3</version>
+	<version>1.2.4</version>
 	<licence>agpl</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de/">Software by Design GbR</author>
 	<namespace>SnackCheck</namespace>

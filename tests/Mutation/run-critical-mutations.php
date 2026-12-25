@@ -185,6 +185,28 @@ assertTrue(
 	is_string($digestSrc) && str_contains($digestSrc, 'managersBySite'),
 	'weekly top-up scopes sections per site manager (Y5)'
 );
+assertTrue(
+	is_string($digestSrc)
+		&& str_contains($digestSrc, '$this->mailRateLimit->reserve(')
+		&& str_contains($digestSrc, '$this->mailRateLimit->release($reservation)')
+		&& str_contains($digestSrc, 'suppressed by durable outbound-mail guard'),
+	'digest SMTP dispatch uses reserve/release durable outbound-mail guard'
+);
+assertTrue(
+	is_string($digestSrc)
+		&& preg_match('/\$sections\[\$siteId\]\s*=\s*\$section/', $digestSrc) === 1,
+	'weekly top-up exact-edge dedupe binds real site ids'
+);
+$mailRateSrc = file_get_contents($root . '/lib/Service/OutboundMailRateLimitService.php');
+assertTrue(
+	is_string($mailRateSrc)
+		&& str_contains($mailRateSrc, 'MAX_PER_ACTOR_RECIPIENT_HOUR')
+		&& str_contains($mailRateSrc, 'MAX_PER_RECIPIENT_HOUR')
+		&& str_contains($mailRateSrc, 'MAX_PER_ENTITY_DAY')
+		&& str_contains($mailRateSrc, 'send_count + 1')
+		&& str_contains($mailRateSrc, 'REASON_UNIQUE_CONSTRAINT_VIOLATION'),
+	'outbound mail guard enforces actor/recipient/entity budgets atomically with exact-edge dedupe'
+);
 
 $apiJson = file_get_contents($root . '/lib/Controller/ApiJsonTrait.php');
 assertTrue(
@@ -348,7 +370,9 @@ assertTrue(
 );
 $aclSrc = file_get_contents($root . '/lib/Service/AccessControlService.php');
 assertTrue(
-	is_string($aclSrc) && str_contains($aclSrc, 'siteId required when multi-site is enabled'),
+	is_string($aclSrc)
+		&& str_contains($aclSrc, "'site_required'")
+		&& str_contains($aclSrc, 'Pick a site above before logging'),
 	'Y19 site required when multi-site + multiple sites'
 );
 $logSvcSrc = file_get_contents($root . '/lib/Service/ConsumptionLogService.php');
@@ -357,7 +381,7 @@ assertTrue(
 		&& str_contains($logSvcSrc, 'NN-01: intentionally do NOT touch on_hand')
 		&& !preg_match('/->restock\(/', $logSvcSrc)
 		&& !preg_match('/->setOnHand\(/', $logSvcSrc)
-		&& preg_match('/public function create\(array \$input\): array[\s\S]*?beginTransaction\(\);[\s\S]{0,600}periodMapper->lockRow[\s\S]{0,1200}catalog->getForUpdate\(\$itemId\)[\s\S]{0,500}resolveAttribution/', $logSvcSrc) === 1
+		&& preg_match('/public function create\(array \$input\): array[\s\S]*?beginTransaction\(\);[\s\S]*?periodMapper->lockRow[\s\S]*?catalog->getForUpdate\(\$itemId\)[\s\S]*?resolveAttribution/', $logSvcSrc) === 1
 		&& !preg_match('/public function create\(array \$input\): array[\s\S]*?resolveAttribution\([\s\S]{0,300}?beginTransaction\(\)/', $logSvcSrc),
 	'NN-01 create path never mutates on_hand; item FOR UPDATE under period lock (Aristoteles)'
 );

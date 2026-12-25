@@ -101,6 +101,8 @@ final class TransferManifest extends AbstractTransferManifest
 			// ══ internal / log — NEVER transferred ══
 			'snk_audit_events' => ['class' => 'log'],
 			'snk_locks' => ['class' => 'internal'],
+			'snk_mail_budget' => ['class' => 'internal'],
+			'snk_mail_events' => ['class' => 'internal'],
 			'snk_license_state' => ['class' => 'internal'],
 			'snk_term_devices' => ['class' => 'internal'],
 			'snk_unlock_pins' => ['class' => 'internal'],

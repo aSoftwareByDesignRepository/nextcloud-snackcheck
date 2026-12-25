@@ -58,6 +58,7 @@ class PersonalDigestJob extends TimedJob
 	{
 		try {
 			$result = $this->digests->sendPersonalDigests();
+			$result['mail_guard_purged'] = $this->digests->purgeMailGuardRows();
 			$this->logger->info('SnackCheck personal digest run', $result);
 		} catch (\Throwable $e) {
 			// best-effort: cron run must not throw; failure is logged and the job

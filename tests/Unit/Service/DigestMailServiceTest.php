@@ -7,6 +7,7 @@ namespace OCA\SnackCheck\Tests\Unit\Service;
 use OCA\SnackCheck\Db\ConsumptionLogMapper;
 use OCA\SnackCheck\Db\Period;
 use OCA\SnackCheck\Service\DigestMailService;
+use OCA\SnackCheck\Service\OutboundMailRateLimitService;
 use OCA\SnackCheck\Service\PeriodService;
 use OCA\SnackCheck\Service\PulseService;
 use OCA\SnackCheck\Service\SettingsService;
@@ -26,6 +27,82 @@ use Psr\Log\LoggerInterface;
 
 final class DigestMailServiceTest extends TestCase
 {
+	private function allowMailBudget(): OutboundMailRateLimitService
+	{
+		$budget = $this->createMock(OutboundMailRateLimitService::class);
+		$budget->method('reserve')->willReturn('mail-reservation');
+		return $budget;
+	}
+
+	public function testOutboundGuardSuppressesBeforeSmtpAndReleasesReservationOnFailure(): void
+	{
+		$sendPlain = new \ReflectionMethod(DigestMailService::class, 'sendPlain');
+
+		// Budget exhausted / exact-edge duplicate: no message object is even created.
+		$denyBudget = $this->createMock(OutboundMailRateLimitService::class);
+		$denyBudget->method('reserve')->willReturn(null);
+		$denyMailer = $this->createMock(IMailer::class);
+		$denyMailer->expects(self::never())->method('createMessage');
+		$denySvc = $this->serviceForSendPlain($denyMailer, $denyBudget);
+		self::assertFalse($sendPlain->invoke(
+			$denySvc,
+			'person@example.com',
+			'subject',
+			'body',
+			'personal_digest',
+			'personal_digest_job',
+			'period-1-user-a',
+			'period',
+			1,
+		));
+
+		// Definite SMTP failure: the durable reservation is released so a later
+		// retry may send, while successful sends intentionally retain it as dedupe.
+		$releaseBudget = $this->createMock(OutboundMailRateLimitService::class);
+		$releaseBudget->method('reserve')->willReturn('reservation-token');
+		$releaseBudget->expects(self::once())->method('release')->with('reservation-token');
+		$message = $this->createMock(IMessage::class);
+		$message->method('setTo')->willReturn($message);
+		$message->method('setSubject')->willReturn($message);
+		$message->method('setPlainBody')->willReturn($message);
+		$failMailer = $this->createMock(IMailer::class);
+		$failMailer->method('createMessage')->willReturn($message);
+		$failMailer->method('send')->willReturn(['person@example.com']);
+		$failSvc = $this->serviceForSendPlain($failMailer, $releaseBudget);
+		self::assertFalse($sendPlain->invoke(
+			$failSvc,
+			'person@example.com',
+			'subject',
+			'body',
+			'personal_digest',
+			'personal_digest_job',
+			'period-1-user-a',
+			'period',
+			1,
+		));
+	}
+
+	private function serviceForSendPlain(IMailer $mailer, OutboundMailRateLimitService $budget): DigestMailService
+	{
+		return new DigestMailService(
+			$this->createMock(SettingsService::class),
+			$this->createMock(PeriodService::class),
+			$this->createMock(SiteService::class),
+			$this->createMock(PulseService::class),
+			new SubsidyService(),
+			$this->createMock(ConsumptionLogMapper::class),
+			$mailer,
+			$this->createMock(IUserManager::class),
+			$this->createMock(IURLGenerator::class),
+			$this->createMock(IConfig::class),
+			$this->createMock(ITimeFactory::class),
+			$this->createMock(IL10N::class),
+			$this->createMock(LoggerInterface::class),
+			$this->createMock(\OCP\Lock\ILockingProvider::class),
+			$budget,
+		);
+	}
+
 	public function testSkipsWhenOutsideWindow(): void
 	{
 		$settings = $this->createMock(SettingsService::class);
@@ -61,6 +138,7 @@ final class DigestMailServiceTest extends TestCase
 			$this->createMock(IL10N::class),
 			$this->createMock(LoggerInterface::class),
 			$this->createMock(\OCP\Lock\ILockingProvider::class),
+			$this->allowMailBudget(),
 		);
 		$result = $svc->sendPersonalDigests(new \DateTime('2026-08-10'));
 		self::assertFalse($result['eligible']);
@@ -126,6 +204,7 @@ final class DigestMailServiceTest extends TestCase
 			$l10n,
 			$this->createMock(LoggerInterface::class),
 			$this->createMock(\OCP\Lock\ILockingProvider::class),
+			$this->allowMailBudget(),
 		);
 		$first = $svc->sendPersonalDigests(new \DateTime('2026-08-10'));
 		self::assertTrue($first['eligible']);
@@ -186,6 +265,7 @@ final class DigestMailServiceTest extends TestCase
 			$this->createMock(IL10N::class),
 			$this->createMock(LoggerInterface::class),
 			$this->createMock(\OCP\Lock\ILockingProvider::class),
+			$this->allowMailBudget(),
 		);
 		$result = $svc->sendPersonalDigests(new \DateTime('2026-08-10'));
 		self::assertTrue($result['eligible']);
@@ -213,6 +293,7 @@ final class DigestMailServiceTest extends TestCase
 			$this->createMock(IL10N::class),
 			$this->createMock(LoggerInterface::class),
 			$this->createMock(\OCP\Lock\ILockingProvider::class),
+			$this->allowMailBudget(),
 		);
 		self::assertSame(['sent' => 0, 'items' => 0], $svc->sendWeeklyTopUp());
 	}
@@ -280,6 +361,12 @@ final class DigestMailServiceTest extends TestCase
 		$url->method('linkToRouteAbsolute')->willReturn('https://example.test/pulse');
 		$time = $this->createMock(ITimeFactory::class);
 		$time->method('getDateTime')->willReturn(new \DateTime('2026-08-10'));
+		$reservations = [];
+		$budget = $this->createMock(OutboundMailRateLimitService::class);
+		$budget->method('reserve')->willReturnCallback(static function (...$args) use (&$reservations) {
+			$reservations[] = $args;
+			return 'mail-reservation-' . count($reservations);
+		});
 
 		$svc = new DigestMailService(
 			$settings,
@@ -296,6 +383,7 @@ final class DigestMailServiceTest extends TestCase
 			$l10n,
 			$this->createMock(LoggerInterface::class),
 			$this->createMock(\OCP\Lock\ILockingProvider::class),
+			$budget,
 		);
 
 		$result = $svc->sendWeeklyTopUp(new \DateTime('2026-08-10'));
@@ -313,5 +401,9 @@ final class DigestMailServiceTest extends TestCase
 		self::assertStringContainsString('MunichMilch', $munichBody);
 		self::assertStringNotContainsString('BerlinMilch', $munichBody);
 		self::assertNotEmpty($claimed);
+		$dedupeKeys = array_map(static fn (array $args): string => (string)$args[3], $reservations);
+		$siteSuffixes = array_map(static fn (string $key): string => (string)preg_replace('/^.*_sites_/', '', $key), $dedupeKeys);
+		sort($siteSuffixes);
+		self::assertSame(['1', '1_2', '2'], $siteSuffixes, 'weekly top-up exact-edge dedupe must bind real sorted site ids, not numeric array offsets');
 	}
 }

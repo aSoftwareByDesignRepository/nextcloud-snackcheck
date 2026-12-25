@@ -81,6 +81,13 @@ class Application extends App implements IBootstrap
 		$context->registerService(BackupBeforeUpdate::class, function ($c): BackupBeforeUpdate {
 			return new BackupBeforeUpdate($c->get(UpgradeBackupService::class));
 		});
+		$context->registerService(\OCA\SnackCheck\Service\OutboundMailRateLimitService::class, function ($c): \OCA\SnackCheck\Service\OutboundMailRateLimitService {
+			return new \OCA\SnackCheck\Service\OutboundMailRateLimitService(
+				$c->get(IDBConnection::class),
+				$c->get(ITimeFactory::class),
+				$c->get(LoggerInterface::class),
+			);
+		});
 
 		// ── Expense credits: capability + first-party write facade ────
 		$context->registerCapability(Capabilities::class);

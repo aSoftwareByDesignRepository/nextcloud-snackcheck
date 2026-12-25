@@ -19,6 +19,8 @@ final class SnackCheckTableCatalog
 		'snk_hosp_allow',
 		'snk_license_state',
 		'snk_locks',
+		'snk_mail_budget',
+		'snk_mail_events',
 		'snk_periods',
 		'snk_sites',
 		'snk_term_devices',

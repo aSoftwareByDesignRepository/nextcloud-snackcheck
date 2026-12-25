@@ -42,6 +42,7 @@ class DigestMailService
 		private readonly IL10N $l10n,
 		private readonly LoggerInterface $logger,
 		private readonly ILockingProvider $locking,
+		private readonly OutboundMailRateLimitService $mailRateLimit,
 	) {
 	}
 
@@ -150,7 +151,16 @@ class DigestMailService
 					$myMonthUrl,
 				]
 			);
-			if ($this->sendPlain($email, $subject, $body)) {
+			if ($this->sendPlain(
+				$email,
+				$subject,
+				$body,
+				'personal_digest',
+				'personal_digest_job',
+				$claimKey,
+				'period',
+				(int)$period->getId(),
+			)) {
 				$sent++;
 			} else {
 				$this->releaseDigestSlot($claimKey);
@@ -234,7 +244,7 @@ class DigestMailService
 			$sections = [];
 			foreach ($sectionsBySite as $siteId => $section) {
 				if ($isAdmin || isset($managersBySite[$siteId][$uid])) {
-					$sections[] = $section;
+					$sections[$siteId] = $section;
 				}
 			}
 			if ($sections === []) {
@@ -243,7 +253,18 @@ class DigestMailService
 			$body = $this->l10n->t('SnackCheck weekly top-up list:') . "\n\n"
 				. implode("\n\n", $sections)
 				. "\n\n" . $pulseUrl;
-			if ($this->sendPlain($email, $subject, $body)) {
+			$sectionSiteIds = array_map('intval', array_keys($sections));
+			sort($sectionSiteIds);
+			if ($this->sendPlain(
+				$email,
+				$subject,
+				$body,
+				'weekly_topup',
+				'weekly_topup_job',
+				'weekly_topup_' . $weekKey . '_sites_' . implode('_', $sectionSiteIds),
+				'iso_week',
+				(int)$now->format('oW'),
+			)) {
 				$sent++;
 			}
 		}
@@ -268,8 +289,25 @@ class DigestMailService
 		return array_keys($uids);
 	}
 
-	private function sendPlain(string $to, string $subject, string $body): bool
-	{
+	private function sendPlain(
+		string $to,
+		string $subject,
+		string $body,
+		string $kind,
+		string $actorUserId,
+		string $dedupeKey,
+		string $entityType = '',
+		?int $entityId = null,
+	): bool {
+		$reservation = $this->mailRateLimit->reserve($kind, $actorUserId, $to, $dedupeKey, $entityType, $entityId);
+		if ($reservation === null) {
+			$this->logger->info('SnackCheck digest mail suppressed by durable outbound-mail guard', [
+				'kind' => $kind,
+				'entityType' => $entityType,
+				'entityId' => $entityId,
+			]);
+			return false;
+		}
 		try {
 			/** @var IMessage $message */
 			$message = $this->mailer->createMessage();
@@ -277,14 +315,23 @@ class DigestMailService
 			$message->setSubject($subject);
 			$message->setPlainBody($body);
 			$failed = $this->mailer->send($message);
-			return $failed === [];
+			if ($failed === []) {
+				return true;
+			}
 		} catch (\Throwable $e) {
 			$this->logger->warning('SnackCheck digest mail failed', [
 				'to' => $to,
 				'exception' => $e,
 			]);
-			return false;
 		}
+		$this->mailRateLimit->release($reservation);
+		return false;
+	}
+
+	/** Reap expired outbound-mail guard rows; safe to call from every digest cron tick. */
+	public function purgeMailGuardRows(): int
+	{
+		return $this->mailRateLimit->purgeExpiredRows();
 	}
 
 	/** Claim-before-send under exclusive lock — prevents duplicate digests under overlapping cron. */

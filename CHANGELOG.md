@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.4 - 2026-12-25
+
+### Fixed
+
+- bound digest and weekly stock-mail fanout with durable recipient, actor, entity, and exact-edge abuse guards before SMTP dispatch
+
 ## 1.2.3 - 2026-12-20
 
 ### Fixed

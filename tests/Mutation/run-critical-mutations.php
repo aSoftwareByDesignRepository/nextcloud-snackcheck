@@ -204,8 +204,12 @@ assertTrue(
 		&& str_contains($mailRateSrc, 'MAX_PER_RECIPIENT_HOUR')
 		&& str_contains($mailRateSrc, 'MAX_PER_ENTITY_DAY')
 		&& str_contains($mailRateSrc, 'send_count + 1')
-		&& str_contains($mailRateSrc, 'REASON_UNIQUE_CONSTRAINT_VIOLATION'),
-	'outbound mail guard enforces actor/recipient/entity budgets atomically with exact-edge dedupe'
+		&& str_contains($mailRateSrc, 'insertIgnoreConflict')
+		&& str_contains($mailRateSrc, 'beginTransaction')
+		&& str_contains($mailRateSrc, 'inTransaction()')
+		&& str_contains($mailRateSrc, 'incrementCounterWithinBudget')
+		&& str_contains($mailRateSrc, "lt('send_count'"),
+	'outbound mail guard enforces budgets with transactional conditional increments (no budget burning, no cap overshoot)'
 );
 
 $apiJson = file_get_contents($root . '/lib/Controller/ApiJsonTrait.php');

@@ -86,7 +86,7 @@ class DigestMailService
 		$userIds = $this->distinctUsersForPeriod((int)$period->getId());
 		foreach ($userIds as $uid) {
 			$claimKey = 'digest_sent_' . $period->getId() . '_' . hash('sha256', $uid);
-			if ($this->config->getAppValue(self::APP_ID, $claimKey, '') === '1') {
+			if ($this->config->getAppValue(self::APP_ID, self::claimStorageKey($claimKey), '') === '1') {
 				$skipped++;
 				continue;
 			}
@@ -345,10 +345,11 @@ class DigestMailService
 			return false;
 		}
 		try {
-			if ($this->config->getAppValue(self::APP_ID, $claimKey, '') === '1') {
+			$storageKey = self::claimStorageKey($claimKey);
+			if ($this->config->getAppValue(self::APP_ID, $storageKey, '') === '1') {
 				return false;
 			}
-			$this->config->setAppValue(self::APP_ID, $claimKey, '1');
+			$this->config->setAppValue(self::APP_ID, $storageKey, '1');
 			return true;
 		} finally {
 			$this->locking->releaseLock($lockKey, ILockingProvider::LOCK_EXCLUSIVE);
@@ -357,6 +358,17 @@ class DigestMailService
 
 	private function releaseDigestSlot(string $claimKey): void
 	{
-		$this->config->deleteAppValue(self::APP_ID, $claimKey);
+		$this->config->deleteAppValue(self::APP_ID, self::claimStorageKey($claimKey));
+	}
+
+	/**
+	 * oc_appconfig.configkey is varchar(64) — raw claim keys embed a sha256 hex
+	 * digest and exceed the limit. The storage key is a bounded digest of the
+	 * logical claim key; truncation to 224 bits keeps collision odds negligible
+	 * for per-period/per-user dedupe scopes.
+	 */
+	private static function claimStorageKey(string $claimKey): string
+	{
+		return 'snkdgst_' . substr(hash('sha256', $claimKey), 0, 56);
 	}
 }

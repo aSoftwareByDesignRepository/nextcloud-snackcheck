@@ -132,6 +132,95 @@ final class OutboundMailRateLimitIntegrationTest extends TestCase
 		), 'mutating the dedupe key must not bypass the entity budget');
 	}
 
+	public function testSuppressedAttemptsDoNotBurnTheVictimsBudget(): void
+	{
+		$recipient = $this->recipient('noburn');
+		for ($i = 1; $i <= OutboundMailRateLimitService::MAX_PER_ACTOR_RECIPIENT_HOUR; $i++) {
+			self::assertNotNull($this->service->reserve(
+				'integration', $this->actor, $recipient, 'noburn-edge-' . $i, 'period', 4000 + $i
+			));
+		}
+		self::assertSame(
+			OutboundMailRateLimitService::MAX_PER_ACTOR_RECIPIENT_HOUR,
+			$this->counterValue('pair_hour', $this->actor, $recipient),
+			'in-budget sends must land exactly at the cap'
+		);
+
+		for ($i = 1; $i <= 5; $i++) {
+			self::assertNull($this->service->reserve(
+				'integration', $this->actor, $recipient, 'noburn-overflow-' . $i, 'period', 4900 + $i
+			), 'over-budget attempt must be suppressed');
+		}
+		self::assertSame(
+			OutboundMailRateLimitService::MAX_PER_ACTOR_RECIPIENT_HOUR,
+			$this->counterValue('pair_hour', $this->actor, $recipient),
+			'suppressed attempts must not increment the durable counter (no budget burning)'
+		);
+		foreach (range(1, 5) as $i) {
+			self::assertSame(
+				0,
+				$this->eventRowCount('integration', $recipient, 'noburn-overflow-' . $i),
+				'suppressed attempts must roll back their exact-edge event rows'
+			);
+		}
+	}
+
+	public function testDuplicateAttemptDoesNotSpendBudgetAgain(): void
+	{
+		$recipient = $this->recipient('dupnoburn');
+		$first = $this->service->reserve('integration', $this->actor, $recipient, 'dup-edge', 'period', 5001);
+		self::assertNotNull($first);
+		$countAfterFirst = $this->counterValue('pair_hour', $this->actor, $recipient);
+		self::assertNull($this->service->reserve('integration', $this->actor, $recipient, 'dup-edge', 'period', 5001));
+		self::assertSame(
+			$countAfterFirst,
+			$this->counterValue('pair_hour', $this->actor, $recipient),
+			'an exact-duplicate retry must collapse before any counter increment'
+		);
+	}
+
+	public function testReservationIsRefusedInsideAnOuterTransaction(): void
+	{
+		$db = \OCP\Server::get(IDBConnection::class);
+		$recipient = $this->recipient('outertx');
+		$db->beginTransaction();
+		try {
+			self::assertNull(
+				$this->service->reserve('integration', $this->actor, $recipient, 'outertx-edge', 'period', 6001),
+				'a reservation inside a caller transaction cannot be durable pre-dispatch and must be refused'
+			);
+		} finally {
+			$db->rollBack();
+		}
+		self::assertSame(0, $this->counterValue('pair_hour', $this->actor, $recipient));
+		self::assertSame(0, $this->eventRowCount('integration', $recipient, 'outertx-edge'));
+	}
+
+	private function counterValue(string $windowKind, string $actorUserId, string $recipientKey): int
+	{
+		$db = \OCP\Server::get(IDBConnection::class);
+		$qb = $db->getQueryBuilder();
+		$qb->select('send_count')
+			->from('snk_mail_budget')
+			->where($qb->expr()->eq('window_kind', $qb->createNamedParameter($windowKind)))
+			->andWhere($qb->expr()->eq('actor_user_id', $qb->createNamedParameter($actorUserId)))
+			->andWhere($qb->expr()->eq('recipient_hash', $qb->createNamedParameter(hash('sha256', $recipientKey))));
+		$value = $qb->executeQuery()->fetchOne();
+		return is_numeric($value) ? (int)$value : 0;
+	}
+
+	private function eventRowCount(string $kind, string $recipientKey, string $dedupeKey): int
+	{
+		$db = \OCP\Server::get(IDBConnection::class);
+		$recipientHash = hash('sha256', strtolower(trim($recipientKey)));
+		$eventHash = hash('sha256', implode("\x1f", [$kind, $this->actor, $recipientHash, $dedupeKey]));
+		$qb = $db->getQueryBuilder();
+		$qb->select($qb->func()->count('id'))
+			->from('snk_mail_events')
+			->where($qb->expr()->eq('event_hash', $qb->createNamedParameter($eventHash)));
+		return (int)$qb->executeQuery()->fetchOne();
+	}
+
 	private function setCounterEdge(string $windowKind, string $actorUserId, int $count, string $entityType = '-', ?int $entityId = null): void
 	{
 		$db = \OCP\Server::get(IDBConnection::class);

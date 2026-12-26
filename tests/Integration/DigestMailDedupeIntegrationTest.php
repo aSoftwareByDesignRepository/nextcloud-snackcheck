@@ -169,7 +169,8 @@ final class DigestMailDedupeIntegrationTest extends TestCase
 
 	private function claimKey(int $periodId, string $uid): string
 	{
-		return 'digest_sent_' . $periodId . '_' . hash('sha256', $uid);
+		// Mirrors DigestMailService::claimStorageKey — appconfig keys are varchar(64).
+		return 'snkdgst_' . substr(hash('sha256', 'digest_sent_' . $periodId . '_' . hash('sha256', $uid)), 0, 56);
 	}
 
 	private function snapshotBudgetRows(int $periodId): void

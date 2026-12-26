@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\SnackCheck\Service;
 
 use OCP\AppFramework\Utility\ITimeFactory;
-use OCP\DB\Exception as DBException;
 use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IDBConnection;
 use Psr\Log\LoggerInterface;
@@ -43,6 +42,10 @@ class OutboundMailRateLimitService
 	 * Reserve permission to send one email. Returns the release token, or null
 	 * when the edge is a duplicate, over budget, or the durable guard is
 	 * unavailable. The caller must invoke release() when SMTP send fails.
+	 *
+	 * Counter increments are conditional and transactional: suppressed attempts
+	 * do not spend the victim's budget, while committed sends cannot exceed it
+	 * even when two workers race at the counter edge.
 	 */
 	public function reserve(
 		string $kind,
@@ -62,61 +65,79 @@ class OutboundMailRateLimitService
 
 		$recipientHash = hash('sha256', $recipientKey);
 		$eventHash = hash('sha256', implode("\x1f", [$kind, $actorUserId, $recipientHash, $dedupeKey]));
-		if (!$this->insertEvent($eventHash, $kind, $actorUserId, $recipientHash, $entityType, $entityId)) {
-			return null;
-		}
-
 		$now = $this->timeFactory->getTime();
 		$hourKey = gmdate('YmdH', $now);
 		$dayKey = gmdate('Ymd', $now);
 		$entityType = trim($entityType);
+
 		try {
-			if ($entityType !== '' && $entityId !== null) {
-				$entityDay = $this->incrementCounter('entity_day', $dayKey, self::AGGREGATE_ACTOR, self::AGGREGATE_RECIPIENT, $entityType, $entityId);
-				if ($entityDay > self::MAX_PER_ENTITY_DAY) {
-					$this->release($eventHash);
-					$this->logger?->warning('snackcheck: outbound mail entity budget exceeded; suppressing mail', [
-						'app' => 'snackcheck',
-						'kind' => $kind,
-						'entityType' => $entityType,
-						'entityId' => $entityId,
-						'entityDay' => $entityDay,
-					]);
-					return null;
-				}
+			if ($this->db->inTransaction()) {
+				// SMTP dispatch is a post-commit side effect. Joining a caller's
+				// transaction cannot provide the promised durable pre-dispatch edge:
+				// a later outer rollback would erase the counters after mail left.
+				$this->logger?->warning('snackcheck: outbound mail guard refused reservation inside an outer transaction', [
+					'app' => 'snackcheck',
+					'kind' => $kind,
+				]);
+				return null;
+			}
+			$this->db->beginTransaction();
+			if (!$this->insertEvent($eventHash, $kind, $actorUserId, $recipientHash, $entityType, $entityId)) {
+				$this->db->rollBack();
+				return null;
 			}
 
-			$pairHour = $this->incrementCounter('pair_hour', $hourKey, $actorUserId, $recipientHash);
-			$recipientHour = $this->incrementCounter('recipient_hour', $hourKey, self::AGGREGATE_ACTOR, $recipientHash);
-			$actorHour = $this->incrementCounter('actor_hour', $hourKey, $actorUserId, self::AGGREGATE_RECIPIENT);
-			$actorDay = $this->incrementCounter('actor_day', $dayKey, $actorUserId, self::AGGREGATE_RECIPIENT);
+			$overBudget = null;
+			if ($entityType !== '' && $entityId !== null
+				&& !$this->incrementCounterWithinBudget('entity_day', $dayKey, self::AGGREGATE_ACTOR, self::AGGREGATE_RECIPIENT, self::MAX_PER_ENTITY_DAY, $entityType, $entityId)) {
+				$overBudget = 'entity_day';
+			}
+			if ($overBudget === null
+				&& !$this->incrementCounterWithinBudget('pair_hour', $hourKey, $actorUserId, $recipientHash, self::MAX_PER_ACTOR_RECIPIENT_HOUR)) {
+				$overBudget = 'pair_hour';
+			}
+			if ($overBudget === null
+				&& !$this->incrementCounterWithinBudget('recipient_hour', $hourKey, self::AGGREGATE_ACTOR, $recipientHash, self::MAX_PER_RECIPIENT_HOUR)) {
+				$overBudget = 'recipient_hour';
+			}
+			if ($overBudget === null
+				&& !$this->incrementCounterWithinBudget('actor_hour', $hourKey, $actorUserId, self::AGGREGATE_RECIPIENT, self::MAX_PER_ACTOR_HOUR)) {
+				$overBudget = 'actor_hour';
+			}
+			if ($overBudget === null
+				&& !$this->incrementCounterWithinBudget('actor_day', $dayKey, $actorUserId, self::AGGREGATE_RECIPIENT, self::MAX_PER_ACTOR_DAY)) {
+				$overBudget = 'actor_day';
+			}
+
+			if ($overBudget !== null) {
+				$this->db->rollBack();
+				$this->logger?->warning('snackcheck: outbound mail budget exceeded; suppressing mail', [
+					'app' => 'snackcheck',
+					'kind' => $kind,
+					'actor' => $actorUserId,
+					'entityType' => $entityType,
+					'entityId' => $entityId,
+					'overBudget' => $overBudget,
+				]);
+				return null;
+			}
+
+			$this->db->commit();
+			return $eventHash;
 		} catch (\Throwable $e) {
-			$this->release($eventHash);
-			$this->logger?->warning('snackcheck: outbound mail budget unavailable; suppressing mail', [
+			try {
+				if ($this->db->inTransaction()) {
+					$this->db->rollBack();
+				}
+			} catch (\Throwable) {
+				// Preserve the original storage failure; the reservation is already fail-closed.
+			}
+			$this->logger?->warning('snackcheck: outbound mail guard unavailable; suppressing mail', [
 				'app' => 'snackcheck',
 				'exception' => $e,
 			]);
 			return null;
 		}
-
-		if ($pairHour > self::MAX_PER_ACTOR_RECIPIENT_HOUR
-			|| $recipientHour > self::MAX_PER_RECIPIENT_HOUR
-			|| $actorHour > self::MAX_PER_ACTOR_HOUR
-			|| $actorDay > self::MAX_PER_ACTOR_DAY) {
-			$this->release($eventHash);
-			$this->logger?->warning('snackcheck: outbound mail budget exceeded; suppressing mail', [
-				'app' => 'snackcheck',
-				'kind' => $kind,
-				'actor' => $actorUserId,
-				'pairHour' => $pairHour,
-				'recipientHour' => $recipientHour,
-				'actorHour' => $actorHour,
-				'actorDay' => $actorDay,
-			]);
-			return null;
-		}
-
-		return $eventHash;
 	}
 
 	/** Release a reservation after a definite SMTP failure so a later retry can send. */
@@ -171,46 +192,33 @@ class OutboundMailRateLimitService
 		string $entityType,
 		?int $entityId,
 	): bool {
-		try {
-			$qb = $this->db->getQueryBuilder();
-			$qb->insert('snk_mail_events')
-				->values([
-					'event_hash' => $qb->createNamedParameter($eventHash),
-					'kind' => $qb->createNamedParameter(mb_substr($kind, 0, 64)),
-					'actor_user_id' => $qb->createNamedParameter(mb_substr($actorUserId, 0, 64)),
-					'recipient_hash' => $qb->createNamedParameter($recipientHash),
-					'entity_type' => $qb->createNamedParameter(mb_substr($entityType !== '' ? $entityType : '-', 0, 32)),
-					'entity_id' => $qb->createNamedParameter($entityId, $entityId === null ? IQueryBuilder::PARAM_NULL : IQueryBuilder::PARAM_INT),
-					'created_at' => $qb->createNamedParameter(gmdate('Y-m-d H:i:s', $this->timeFactory->getTime())),
-				]);
-			$qb->executeStatement();
-			return true;
-		} catch (DBException $e) {
-			if ($e->getReason() === DBException::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
-				return false;
-			}
-			$this->logger?->warning('snackcheck: outbound mail event reservation failed', [
-				'app' => 'snackcheck',
-				'exception' => $e,
-			]);
-			return false;
-		} catch (\Throwable $e) {
-			$this->logger?->warning('snackcheck: outbound mail event reservation failed', [
-				'app' => 'snackcheck',
-				'exception' => $e,
-			]);
-			return false;
-		}
+		return $this->db->insertIgnoreConflict('snk_mail_events', [
+			'event_hash' => $eventHash,
+			'kind' => mb_substr($kind, 0, 64),
+			'actor_user_id' => mb_substr($actorUserId, 0, 64),
+			'recipient_hash' => $recipientHash,
+			'entity_type' => mb_substr($entityType !== '' ? $entityType : '-', 0, 32),
+			'entity_id' => $entityId,
+			'created_at' => gmdate('Y-m-d H:i:s', $this->timeFactory->getTime()),
+		]) === 1;
 	}
 
-	private function incrementCounter(
+	/**
+	 * Increment one counter only while it remains inside its budget. The UPDATE
+	 * predicate is the concurrency control: at most one racer can consume the
+	 * final slot, and rows already at the cap are not incremented by suppressed
+	 * retries. insertIgnoreConflict closes the row-creation race without relying
+	 * on a transaction-poisoning duplicate exception.
+	 */
+	private function incrementCounterWithinBudget(
 		string $windowKind,
 		string $windowKey,
 		string $actorUserId,
 		string $recipientHash,
+		int $limit,
 		string $counterEntityType = '-',
 		?int $counterEntityId = null,
-	): int {
+	): bool {
 		$scopeHash = hash('sha256', implode("\x1f", [$windowKind, $windowKey, $actorUserId, $recipientHash, $counterEntityType, (string)($counterEntityId ?? 0)]));
 		$now = gmdate('Y-m-d H:i:s', $this->timeFactory->getTime());
 
@@ -219,46 +227,34 @@ class OutboundMailRateLimitService
 			$qb->update('snk_mail_budget')
 				->set('send_count', $qb->createFunction('send_count + 1'))
 				->set('updated_at', $qb->createNamedParameter($now))
-				->where($qb->expr()->eq('scope_hash', $qb->createNamedParameter($scopeHash)));
-			$updated = $qb->executeStatement();
-			if ($updated > 0) {
-				return $this->readCounter($scopeHash);
+				->where($qb->expr()->eq('scope_hash', $qb->createNamedParameter($scopeHash)))
+				->andWhere($qb->expr()->lt('send_count', $qb->createNamedParameter($limit, IQueryBuilder::PARAM_INT)));
+			if ($qb->executeStatement() === 1) {
+				return true;
 			}
 
-			try {
-				$qb = $this->db->getQueryBuilder();
-				$qb->insert('snk_mail_budget')
-					->values([
-						'scope_hash' => $qb->createNamedParameter($scopeHash),
-						'actor_user_id' => $qb->createNamedParameter(mb_substr($actorUserId, 0, 64)),
-						'recipient_hash' => $qb->createNamedParameter($recipientHash),
-						'window_kind' => $qb->createNamedParameter($windowKind),
-						'window_key' => $qb->createNamedParameter($windowKey),
-						'send_count' => $qb->createNamedParameter(1, IQueryBuilder::PARAM_INT),
-						'entity_type' => $qb->createNamedParameter(mb_substr($counterEntityType !== '' ? $counterEntityType : '-', 0, 32)),
-						'entity_id' => $qb->createNamedParameter($counterEntityId, $counterEntityId === null ? IQueryBuilder::PARAM_NULL : IQueryBuilder::PARAM_INT),
-						'updated_at' => $qb->createNamedParameter($now),
-					]);
-				$qb->executeStatement();
-				return 1;
-			} catch (DBException $e) {
-				if ($e->getReason() !== DBException::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
-					throw $e;
-				}
-				// Concurrent creator won; retry the atomic increment.
+			if ($attempt === 1) {
+				return false;
 			}
+
+			$inserted = $this->db->insertIgnoreConflict('snk_mail_budget', [
+				'scope_hash' => $scopeHash,
+				'actor_user_id' => mb_substr($actorUserId, 0, 64),
+				'recipient_hash' => $recipientHash,
+				'window_kind' => $windowKind,
+				'window_key' => $windowKey,
+				'send_count' => 1,
+				'entity_type' => mb_substr($counterEntityType !== '' ? $counterEntityType : '-', 0, 32),
+				'entity_id' => $counterEntityId,
+				'updated_at' => $now,
+			]);
+			if ($inserted === 1) {
+				return true;
+			}
+			// A concurrent creator won the insert race. Retry the conditional
+			// increment once against the now-visible row.
 		}
 
-		throw new \RuntimeException('mail budget counter could not be incremented');
-	}
-
-	private function readCounter(string $scopeHash): int
-	{
-		$qb = $this->db->getQueryBuilder();
-		$qb->select('send_count')
-			->from('snk_mail_budget')
-			->where($qb->expr()->eq('scope_hash', $qb->createNamedParameter($scopeHash)));
-		$value = $qb->executeQuery()->fetchOne();
-		return is_numeric($value) ? (int)$value : 0;
+		return false;
 	}
 }

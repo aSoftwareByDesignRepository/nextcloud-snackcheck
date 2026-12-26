@@ -68,6 +68,7 @@ body {
 	--snk-bg-card: var(--color-main-background, #ffffff);
 	--snk-text: var(--color-main-text, #1d1d1d);
 	--snk-muted: var(--color-text-maxcontrast, #595959);
+	--snk-muted-on-tint: color-mix(in srgb, var(--color-text-maxcontrast) 55%, var(--color-main-text));
 	--snk-surface: var(--snk-bg-soft);
 	--snk-surface-muted: var(--color-background-dark, var(--snk-bg-soft));
 	/* Catalog / log product photo well — NC-native, adapts to light/dark/accent/HC */

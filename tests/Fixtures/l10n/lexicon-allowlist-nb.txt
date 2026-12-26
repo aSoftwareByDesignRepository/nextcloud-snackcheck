@@ -4,6 +4,7 @@
 # (shared|loanword|proper|abbrev|reviewed) — otherwise the gate treats
 # them as donor laundering.
 deaktiver # shared — reviewed: Bokmål imperative of deaktivere (NAOB); shared Scandinavian form also spelled in da_DK
+deaktivering # shared — reviewed: Bokmål noun deaktivering (NAOB: deaktivering m., from deaktivere); identical shared Scandinavian form in da_DK/sv_SE
 snacken # shared — reviewed: Bokmål definite singular of loanword snack (NAOB: snack m.); definite form coincides with da_DK
 brukeridentifikatorer # reviewed — real nb compound: bruker + identifikatorer (plural of identifikator, NAOB)
 tokenet # loanword — reviewed: nb definite singular of technical loanword token (nb wordlist has 'token' but no -et inflection coverage)

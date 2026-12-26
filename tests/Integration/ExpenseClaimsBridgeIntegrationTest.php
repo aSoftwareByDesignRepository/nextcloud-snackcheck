@@ -185,6 +185,50 @@ final class ExpenseClaimsBridgeIntegrationTest extends TestCase
 	}
 
 	/**
+	 * Door-half regression: the claim owner can view their own draft, but must
+	 * still receive no url when EXP's access door rejects that same actor.
+	 * The access service is a process-local singleton in this integration
+	 * process; pinning its policy caches here avoids mutating the shared
+	 * instance's stored access policy while making the door denial exact.
+	 */
+	public function testSubmitDraftOmitsUrlForOwnerRejectedByExpenseDoor(): void
+	{
+		$access = \OCP\Server::get(\OCA\ExpenseCheck\Service\AccessControlService::class);
+		$restrictionCache = new \ReflectionProperty($access, 'restrictionEnabledCache');
+		$jsonIdListCache = new \ReflectionProperty($access, 'jsonIdListCache');
+		$oldRestriction = $restrictionCache->getValue($access);
+		$oldJsonIdListCache = $jsonIdListCache->getValue($access);
+		$restrictionCache->setValue($access, true);
+		$jsonIdListCache->setValue($access, [
+			\OCA\ExpenseCheck\Service\AccessControlService::KEY_ACCESS_ALLOWED_USER_IDS => [],
+			\OCA\ExpenseCheck\Service\AccessControlService::KEY_ACCESS_ALLOWED_GROUP_IDS => [],
+			\OCA\ExpenseCheck\Service\AccessControlService::KEY_APP_ADMINS => [],
+		]);
+
+		try {
+			$actor = 'snk-it-door-' . bin2hex(random_bytes(4));
+			$ref = 'snkexp:it-' . bin2hex(random_bytes(6));
+			$res = $this->bridge->submitDraft(
+				$actor, 510, 'Kitchen rolls', $ref, $this->categoryId, $this->costCenterId, $actor,
+			);
+
+			self::assertFalse($access->canUseApp($actor), 'fixture must put the claim owner outside EXP\'s access door');
+			self::assertArrayNotHasKey('url', $res, 'a door-denied owner can view the draft but must not receive a dead claim url');
+
+			$claim = $this->db->executeQuery(
+				'SELECT id FROM *PREFIX*exp_claims WHERE request_key = ?',
+				[$actor . ':ingress:' . $ref]
+			)->fetch();
+			self::assertNotFalse($claim);
+			$this->createdClaims[] = (int)$claim['id'];
+			self::assertFalse($this->expCanOpenClaim((int)$claim['id'], $actor));
+		} finally {
+			$restrictionCache->setValue($access, $oldRestriction);
+			$jsonIdListCache->setValue($access, $oldJsonIdListCache);
+		}
+	}
+
+	/**
 	 * Regression leg for page-reachable roles: an actor EXP's door admits
 	 * AND who may view the claim still receives the deep link. Resolved
 	 * dynamically — any Nextcloud admin qualifies (sysadmin passes the door

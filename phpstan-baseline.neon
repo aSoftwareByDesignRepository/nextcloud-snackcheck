@@ -1,0 +1,1831 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Class OCA\\SnackCheck\\Service\\UpgradeBackupService constructor invoked with 8 parameters, 6 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\SnackCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Method OCA\\SnackCheck\\ConfigTransfer\\TransferHooks\:\:settingsSectionForKey\(\) never returns null so it can be removed from the return type\.$#'
+			identifier: return.unusedType
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Call to method getTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to method hasTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Method OCA\\SnackCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Property OCA\\SnackCheck\\ConfigTransfer\\TransferService\:\:\$schemaCache has unknown class Doctrine\\DBAL\\Schema\\Schema as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getAction\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getEntityId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getEntityType\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getOnHand\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 9
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getQty\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getHandedToHrAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getHandedToHrBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getState\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getCode\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Offset ''ref'' on array\{ref\: string, deduplicated\: bool, url\?\: string\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$doc of static method OCA\\SnackCheck\\Service\\SimplePdfBuilder\:\:buildStatement\(\) expects array\{brand\?\: string, title\: string, meta\?\: list\<array\{string, string\}\>, keyFigure\?\: array\{label\: string, value\: string, details\?\: list\<string\>\}, breakdown\?\: list\<array\{label\: string, value\: string\}\>, totalLine\?\: array\{label\: string, value\: string\}, emptyItemsText\?\: string, summary\?\: list\<array\{label\: string, value\: string, strong\?\: bool\}\>, \.\.\.\}, array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$gids of method OCA\\SnackCheck\\Controller\\ApiController\:\:requireExistingGroups\(\) expects list\<mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$uids of method OCA\\SnackCheck\\Controller\\ApiController\:\:requireExistingUsers\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$uids of method OCA\\SnackCheck\\Controller\\ApiController\:\:requireExistingUsers\(\) expects list\<mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$uids of method OCA\\SnackCheck\\Controller\\ApiController\:\:requireExistingUsers\(\) expects list\<mixed\>, non\-empty\-array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#2 \$fields of method OCA\\SnackCheck\\Service\\CatalogService\:\:update\(\) expects array\{name\?\: string, priceCents\?\: int, category\?\: string, description\?\: string\|null, parLevel\?\: int\|null, onHand\?\: int\|null, tags\?\: list\<string\>\|null, sortOrder\?\: int, \.\.\.\}, array\{name\?\: mixed, category\?\: mixed, description\?\: mixed, priceCents\?\: int, parLevel\?\: int\|null, onHand\?\: int\|null, sortOrder\?\: int, active\?\: bool, \.\.\.\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#9 \$tags of method OCA\\SnackCheck\\Service\\CatalogService\:\:create\(\) expects list\<string\>\|null, array\<mixed\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Variable \$hospAllowList on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getPriceCents\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getTagsJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getQty\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getState\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getCode\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 15
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method object\:\:modify\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Parameter \#1 \$data of class OCP\\AppFramework\\Http\\JSONResponse constructor contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 4
+			path: lib/Controller/DeviceApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getAction\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getEntityId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:getEntityType\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getImageName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getPriceCents\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getTagsJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getExpenseReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getQty\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getState\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getCode\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Parameter \#1 \$gids of method OCA\\SnackCheck\\Controller\\PageController\:\:groupChips\(\) expects list\<mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Parameter \#1 \$uids of method OCA\\SnackCheck\\Controller\\PageController\:\:userChips\(\) expects list\<mixed\>, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\HospAllow\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/HospAllowMapper.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\HospAllow\:\:setUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Db/HospAllowMapper.php
+
+		-
+			message: '#^Method OCA\\SnackCheck\\Db\\HospAllowMapper\:\:replaceAll\(\) has parameter \$userIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/HospAllowMapper.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/License/Snk2Codec.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getExpenseReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getQty\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getSource\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getUserDisplaySnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Parameter \#1 \$array of function usort contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function usort contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: lib/Service/AdminTotalsService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:setAction\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:setActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:setEntityId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:setEntityType\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\AuditEvent\:\:setPayloadJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getQty\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Parameter \#1 \$array of function array_values contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Parameter \#1 \$array of function usort contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function usort contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Return type of call to function array_values contains unresolvable type\.$#'
+			identifier: function.unresolvableReturnType
+			count: 1
+			path: lib/Service/BrAggregateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getImageMime\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogImageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getImageName\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/CatalogImageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setImageMime\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CatalogImageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setImageName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CatalogImageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CatalogImageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getOnHand\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getPriceCents\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getSortOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getTagsJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setCurrency\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setDescription\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setOnHand\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setParLevel\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setPriceCents\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setSortOrder\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setStockUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setStockUpdatedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setTagsJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: lib/Service/CatalogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ComplimentaryExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ComplimentaryExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getQty\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ComplimentaryExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ComplimentaryExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getPriceCents\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 8
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getExpenseReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getHospReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLoggedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 7
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getPeriodId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getProxyReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getQty\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getSource\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getVoidedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setDeviceId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setExpenseReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setHospReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setIdempotencyKey\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setItemId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setItemNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setLoggedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setPeriodId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setProxyReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setQty\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setSource\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setUnitPriceCents\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setUserDisplaySnap\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setVoidReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setVoidedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:setVoidedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getState\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/ConsumptionLogService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DigestMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DigestMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DigestMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getVoidedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DigestMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getEndsOn\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DigestMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DigestMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DigestMailService.php
+
+		-
+			message: '#^Call to an undefined method object\:\:findByRequestKey\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseClaimsBridge.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getClaimNo\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseClaimsBridge.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseClaimsBridge.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseClaimsBridge.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getTotalMinor\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseClaimsBridge.php
+
+		-
+			message: '#^Call to method getMessage\(\) on an unknown class OCA\\ExpenseCheck\\Exception\\DomainException\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/ExpenseClaimsBridge.php
+
+		-
+			message: '#^Call to method getMessage\(\) on an unknown class OCA\\ExpenseCheck\\Exception\\ValidationException\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/Service/ExpenseClaimsBridge.php
+
+		-
+			message: '#^Variable \$db might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: lib/Service/ExpenseClaimsBridge.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseCreditWriteFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseCreditWriteFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getSource\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseCreditWriteFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getVoidedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseCreditWriteFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getVoidedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ExpenseCreditWriteFacade.php
+
+		-
+			message: '#^Comparison operation "\<" between 0\|1 and 2 is always true\.$#'
+			identifier: smaller.alwaysTrue
+			count: 1
+			path: lib/Service/OutboundMailRateLimitService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Service/OutboundMailRateLimitService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getExpenseReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getHospReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLoggedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getQty\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getSource\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getUnitPriceCents\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getUserDisplaySnap\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getCode\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PayrollExportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:getState\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setClosedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setClosedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setEndsOn\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setHandedToHrAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setHandedToHrBy\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setOpenGuard\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setReopenReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setStartsOn\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Period\:\:setState\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PeriodService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getOnHand\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getParLevel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\CatalogItem\:\:getPriceCents\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getBillingBucket\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getItemNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getLineTotalCents\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\ConsumptionLog\:\:getQty\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PulseService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: lib/Service/RateLimitService.php
+
+		-
+			message: '#^Call to static method svg\(\) on an unknown class splitbrain\\phpQRCode\\QRCode\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/ShelfQrService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{label\: string, value\: string, strong\?\: bool\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{label\: string, value\: string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{string, string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<float\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<list\<string\>\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$pageContents of static method OCA\\SnackCheck\\Service\\SimplePdfBuilder\:\:assemble\(\) expects list\<string\>, non\-empty\-array\<int\<0, max\>, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getCode\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:getManagersJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:setCode\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:setManagersJson\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:setName\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\Site\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:getLastSeenAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:getRegisteredAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:getRegisteredBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:setLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:setLastSeenAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:setRegisteredAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:setRegisteredBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:setRevoked\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\TerminalDevice\:\:setTokenHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TerminalDeviceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockPin\:\:getUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockPin\:\:setFailCount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockPin\:\:setLockedUntil\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockPin\:\:setPinHash\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockPin\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockPin\:\:setUpdatedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockPin\:\:setUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockQr\:\:getUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockQr\:\:setTokenHash\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockQr\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockQr\:\:setUpdatedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\SnackCheck\\Db\\UnlockQr\:\:setUserId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Parameter \#2 \$fn of method OCA\\SnackCheck\\Service\\UnlockService\:\:withDeviceFailLock\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Return type of call to method OCA\\SnackCheck\\Service\\UnlockService\:\:withDeviceFailLock\(\) contains unresolvable type\.$#'
+			identifier: method.unresolvableReturnType
+			count: 1
+			path: lib/Service/UnlockService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\SnackCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\SnackCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php

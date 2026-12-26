@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\SnackCheck\Tests\Unit\Service;
 
 use OCA\SnackCheck\Exception\UpgradeBackupException;
+use OCA\SnackCheck\Migration\SnackCheckTableCatalog;
 use OCA\SnackCheck\Service\UpgradeBackupCatalog;
 use OCA\SnackCheck\Service\UpgradeBackupIntegrity;
 use PHPUnit\Framework\TestCase;

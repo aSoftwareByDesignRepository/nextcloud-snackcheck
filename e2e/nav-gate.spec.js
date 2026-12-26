@@ -47,9 +47,16 @@ async function authedRequest(
 
 test.describe('nav gate', () => {
 	test('listed mode hides the menu entry from non-listed users', async (/** @type {{ playwright: typeof import('playwright-core') }} */ { playwright }) => {
-		const users = occ(['user:list']);
+		const userExists = (username) => {
+			try {
+				occ(['user:info', username]);
+				return true;
+			} catch {
+				return false;
+			}
+		};
 		for (const u of [LISTED, OUTSIDER]) {
-			if (!users.includes(u.username)) {
+			if (!userExists(u.username)) {
 				occ(['user:add', '--password-from-env', u.username], [`OC_PASS=${u.password}`]);
 			}
 		}
@@ -87,6 +94,17 @@ test.describe('nav gate', () => {
 				occ(['config:app:set', 'snackcheck', 'access_users_json', `--value=${usersBefore}`]);
 			} else {
 				occ(['config:app:delete', 'snackcheck', 'access_users_json']);
+			}
+			const deleteUser = (username) => {
+				try {
+					occ(['user:delete', username]);
+					return true;
+				} catch {
+					return false;
+				}
+			};
+			for (const u of [LISTED, OUTSIDER]) {
+				deleteUser(u.username);
 			}
 		}
 	});
